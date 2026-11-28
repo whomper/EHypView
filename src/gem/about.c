@@ -58,6 +58,7 @@ void about_box(void)
 	log_event("dialog", "about", app_version);
 	log_event("about-lines", status, mem);
 	about_show(&a);
+	font_again();                      /* the box may leave another text height on the VDI */
 }
 
 /* the 256-colour icon's pens made ahead, from the first timer event: the

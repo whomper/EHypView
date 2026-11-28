@@ -112,6 +112,7 @@ const char *font_name(void);
 short font_point(void);
 void font_sys_push(void);                 /* the system font, for a dialog */
 void font_sys_pop(void);                  /* back to the text font */
+void font_again(void);                    /* the text font on the VDI again, after a dialog */
 
 /* about.c */
 void about_box(void);

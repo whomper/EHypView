@@ -2525,6 +2525,8 @@ static void command(int cmd)
 		{
 			int changed = ehv_settings(settings_path, home_dir);
 
+			font_again();              /* Settings may leave another text height on the VDI */
+
 			if (changed & SETTINGS_LAYOUT)
 				libwin_layout(library_layout());
 			if (changed & SETTINGS_PATHS)
