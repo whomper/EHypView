@@ -123,6 +123,15 @@ void font_sys_pop(void)
 		set_font(saved_id, saved_pt);
 }
 
+/* the text font set on the VDI again after a family dialog, which may
+   leave another height there (the About box's fine print did, AERA-Atari
+   0ca061e): the font and size in use, whatever the dialog changed */
+void font_again(void)
+{
+	if (sys_depth == 0)
+		set_font(cur_id, cur_pt);
+}
+
 /* ---------------- the fonts ---------------- */
 
 static void load_fonts(void)
@@ -382,6 +391,7 @@ void font_dialog(void)
 	log_event("dialog", "font", NULL);
 	if (!fontsel_run(&fs))
 		log_event("dialog-closed", "font", "cancel");
+	font_again();                      /* the font chosen, or the one before, on the VDI */
 	if (!acc && fs.gdos >= 0)
 		gdos_fonts = fs.gdos;          /* the program loads them when first wanted */
 }
