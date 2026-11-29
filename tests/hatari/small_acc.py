@@ -160,7 +160,7 @@ def main():
     aes = [l for l in lines if l.startswith("AES ")]
     rng = acc_range(lines)
     calls = acc_calls(lines, rng) if rng else []
-    reg = [c for c in aes if " menu_register(" in c and "EHypView" in c]
+    reg = [c for c in aes if " menu_register(" in c and "  E-Hyper View" in c]
     ran = any(" appl_write(" in c for c in aes)
     alerts = [c.replace("|", " ") for c in aes if " form_alert(" in c]
     took = [c for c in calls if c in TAKES]
