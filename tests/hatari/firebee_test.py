@@ -106,7 +106,7 @@ def main():
                                   ("acc-fb-st", "ST:mono", FB, TO_STD)] +
                                  [("acc-std-" + s.replace(":", "-").lower(), s, STD, TO_FB) for s in STANDIN]):
         m, calls = boot(name, spec, [(d, "EHYPVIEW.ACC"), (FB, "ACOPEN.PRG")], "ACOPEN.PRG")
-        reg = [c for c in calls if " menu_register(" in c and "EHypView" in c]
+        reg = [c for c in calls if " menu_register(" in c and "  E-Hyper View" in c]
         ran = any(" appl_write(" in c for c in calls)
         a = alerts(calls)
         check(reg and ran and len(a) == 1 and "EHYPVIEW.ACC " + words in a[0] and "[ OK ]" in a[0],

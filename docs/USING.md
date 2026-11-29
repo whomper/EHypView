@@ -239,7 +239,7 @@ The font is in **Options > Font...**, as in the other AERA programs, and the boo
   **File > Quit** (^Q).
 - **The accessory** has no menu bar: its commands are in the toolbar's ≡ menu, and **About
   EHypView...** in the right button's menu too. Its entry in
-  the Desk menu (**EHypView**) opens the viewer, or the library when no page is shown. It takes its
+  the Desk menu (**E-Hyper View**) opens the viewer, or the library when no page is shown. It takes its
   memory when it loads, as every AERA accessory does (common/ui/accmem.c): the first time 160 KB
   (2 MB in TT RAM), never more than a quarter of what is free where 1 MB or more is, else half;
   after that what it measured it needs (`MEMKB=`), or what you set (`HEAPKB=`). Where its memory

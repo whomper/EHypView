@@ -248,7 +248,7 @@ The font is chosen with **Options > Font...**, and bookmarks from the Bookmarks 
 - **The program** has a menu bar, and keeps running when its windows are closed, until you choose
   **File > Quit** (^Q).
 - **The accessory** has no menu bar: its commands are in the toolbar's ≡ menu, and **About
-  EHypView...** in the right button's menu too. **EHypView** in the Desk menu opens the viewer, or
+  EHypView...** in the right button's menu too. **E-Hyper View** in the Desk menu opens the viewer, or
   the library when no page is shown. ^Q closes its windows; it stays loaded.
 - **A quiet start.** At boot the accessory only registers and takes its memory; it reads nothing
   until you open it or a program asks it for a page (or as [Settings](#settings) says). Then it works

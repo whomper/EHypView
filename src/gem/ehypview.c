@@ -4869,7 +4869,7 @@ const char cpu_cf_acc_alert[] = "[3][EHYPVIEW.ACC is for the ST, TT|and Falcon. 
 #endif
 /* the accessory on the wrong machine: its Desk entry, the alert at each
    opening (common 173309d), as EHypView's own */
-const char cpu_acc_name[] = "  EHypView";
+const char cpu_acc_name[] = "  E-Hyper View";   /* the Desk entry: E- and what it is (decided 29 Nov 2026; 1.1) */
 
 int app_main(void)
 {
@@ -4908,7 +4908,7 @@ int app_main(void)
 		key_state_init();              /* keys typed during the start keep their Shift and Control (3.2) */
 	if (is_acc)
 	{
-		menu_id = menu_register(ap_id, "  EHypView");
+		menu_id = menu_register(ap_id, "  E-Hyper View");
 		log_event("acc", menu_id >= 0 ? "registered" : "no menu entry", NULL);
 		/* no family accessory on a machine with under 2 MB of ST RAM
 		   (decided 26 Nov 2026; guidelines 2.1): no heap, no workstation,
