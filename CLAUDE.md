@@ -312,6 +312,12 @@ accessory, reported on the reference configuration.
   letter on ST:mono at 52.5 (within the 55 of 23 Nov), named in tests/hatari/speed.py's ACCEPTED.
 Back in maintenance mode.
 
+**2.13 (30 Nov 2026), what main held** (decided 30 Nov 2026: release what is ready on main; maintenance
+lifted for this release only, the hub's go): the Desk entry `  E-Hyper View` (guidelines 1.1, AERA-Atari
+9723174); the About box's font put back (`font_again`); common to 48924ed; the gate's core six and how deep
+each rig runs (above); CI's host job with the m68k compiler. The gate: the six, the FireBee stand-in and
+ST-1's small_acc; the speed pairs against 2.12 with no row slower. Back in maintenance mode.
+
 ### UI backlog (the owner's UI decisions, 9 Nov 2026; AERA-Atari a261597, standards/ui)
 
 All done (2.0, 2.1 and 2.11; checked against the code 26 Nov 2026): the list stays as the record of where
