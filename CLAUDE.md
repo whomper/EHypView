@@ -58,8 +58,12 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
      palette change; `fb` (the FireBee stand-in) when the ColdFire build changes; `files` (the 68060, ext2)
      when 68030-only code, the overlays, file names or file access change; `mint` (XaAES on its Falcon);
      `all` for every row. Where in doubt, the row runs. Row 11, network, isn't EHypView's;
+     how deep (decided 30 Nov 2026; AERA-Atari 2bbd3ef): one boot per rig per configuration, a second only
+     to confirm a failure; long rigs once, and only when their code changes; nothing re-run for a docs or
+     rig commit; a common sync alone triggers no row beyond the six;
   3. the paired speed run against the last release on the reference configuration, Falcon-4:16 and ST:mono, timed at
-     the shipped layout (`make speed-test`, common/tools/profpad.py): no row slower beyond a tick; fix it
+     the shipped layout (`make speed-test`, common/tools/profpad.py), one interleaved pair per row, more only
+     for a flagged row: no row slower beyond a tick; fix it
      first, only the owner accepts one;
   4. the candidate's commit and the results to the hub, which runs the family check and answers go or the
      faults it found;
