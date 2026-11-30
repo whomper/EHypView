@@ -46,11 +46,18 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   whether there is one.
 - **Releases go out without asking the owner** (decided 23 Oct 2026; guidelines 1.2), once the candidate
   has passed **the regression gate** (decided 17 Nov 2026: extra care with regressions, since the software has
-  users: every configuration tested, and no speed lost; guidelines 1.2, AERA-Atari standards/TEST-MATRIX.md), in this order:
+  users, and no speed lost; guidelines 1.2, AERA-Atari standards/TEST-MATRIX.md), in this order:
   1. this repo's checks (below);
-  2. the rigs on every row of the gate table EHypView runs on, on real TOS images and NVDI (EmuTOS is no
-     evidence): the checks, then `make gate-test` (tests/gate.py: the rows they don't boot; row 11, network,
-     isn't EHypView's), each row named by describe();
+  2. the rigs on the gate's core six (decided 30 Nov 2026; AERA-Atari cf6a516), on real TOS images and NVDI
+     (EmuTOS is no evidence), each named by describe(): Falcon-4:256 with NVDI, Falcon-4:16, ST:mono (TOS
+     1.04), TT:ttmed, XaAES on its TT, the accessory's first and second boot, with one boot with NatFeats
+     off; the checks, then `make gate-test` (tests/gate.py: the core boots they don't make). The other rows
+     run when the change touches what they test, the report naming the trigger (`make gate-test
+     ROWS="core st ..."`): `st` (ST:med, ST-1, STE, small_acc.py) when drawing on a 68000, memory or the
+     start changes; `colour` (Falcon:65536, TT:mono; colour-test's TT low) when drawing, colours or the
+     palette change; `fb` (the FireBee stand-in) when the ColdFire build changes; `files` (the 68060, ext2)
+     when 68030-only code, the overlays, file names or file access change; `mint` (XaAES on its Falcon);
+     `all` for every row. Where in doubt, the row runs. Row 11, network, isn't EHypView's;
   3. the paired speed run against the last release on the reference configuration, Falcon-4:16 and ST:mono, timed at
      the shipped layout (`make speed-test`, common/tools/profpad.py): no row slower beyond a tick; fix it
      first, only the owner accepts one;

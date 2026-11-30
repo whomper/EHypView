@@ -461,8 +461,9 @@ $(PROF)/EHYPVIEW.PRG: $(PROF)/ehypview.elf common/tools/elf2tos.py
 
 # the rows of the family's regression gate (decided 17 Nov 2026; AERA-Atari
 # standards/TEST-MATRIX.md) the other rigs don't boot, one boot a row:
-# tests/gate.py (ROWS=1 5 ... for some; needs hatari, Xvfb and xdotool,
-# common/tests/xaaes's make base for rows 5 and 6)
+# tests/gate.py, the core six by default (decided 30 Nov 2026), ROWS="core st"
+# and the like for the rows a change touches, ROWS=all for every one (needs
+# hatari, Xvfb and xdotool, common/tests/xaaes's make base for rows 5 and 6)
 gate-test: atari $(HATARI_DIR)/ASKHELP.PRG $(HATARI_DIR)/LAUNCH.PRG build/fb/ACOPEN.PRG
 	python3 tests/gate.py $(HATARI_DIR) build/gate $(ROWS)
 
