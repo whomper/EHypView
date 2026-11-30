@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 AERA | Erez Yaary
-"""gate.py HATARI_DIR OUT [ROW ...]: EHypView on the rows of the family's
-regression gate (Erez, 17 Nov 2026; AERA-Atari standards/TEST-MATRIX.md,
+"""gate.py HATARI_DIR OUT [WHAT ...]: EHypView on the rows of the family's
+regression gate (decided 17 Nov 2026; AERA-Atari standards/TEST-MATRIX.md,
 the gate table; guidelines 1.2) that `make test`, `make gui-test`,
 `make colour-test` and the others don't already boot, one boot a row, each
-named by machines.py's describe(). With ROWs (the table's numbers), those
-alone.
+named by machines.py's describe().
+
+Which boots (decided 30 Nov 2026: the gate's core six, AERA-Atari cf6a516):
+with no WHAT, `core`: Falcon-4:256 with NVDI, Falcon-4:16, TT:ttmed, ST:mono
+(TOS 1.04), XaAES on its TT, the accessory's first and second boot, and the
+boot with NatFeats off. The others run when the change touches what they
+test, named by their trigger: `st` (ST:med, ST-1, STE, small_acc.py: drawing
+on a 68000, memory or the start), `colour` (Falcon:65536, TT:mono: drawing,
+colours, the palette), `fb` (the FireBee stand-in: the ColdFire build),
+`files` (the 68060 and ext2: 68030-only code, the overlays, file names or
+file access), `mint` (XaAES on its Falcon); `all` for every one, or the
+table's row numbers.
 
 - 1-4, 8, 9: the program on the machine with a page given on its command
   line, the index built, Settings opened and cancelled, the library opened
@@ -38,7 +48,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 HDIR, OUT = sys.argv[1], sys.argv[2]
-WANT = set(sys.argv[3:])
+WANT = set(sys.argv[3:]) or {"core"}
 sys.argv = [sys.argv[0], HDIR, OUT]
 sys.path.insert(0, HERE)
 import run_gui as g  # noqa: E402
@@ -57,22 +67,29 @@ SMOKE = [
 # the rows the program boots on (a screen at least 640 wide: guidelines 5.2;
 # ST low and TT low are the accessory's, colour-test's)
 BOOTS = [
-    ("1", "Falcon-4:256", True),
-    ("2", "Falcon-4:16", False),
-    ("3", "Falcon:65536", True),
-    ("4", "TT:ttmed", False),
-    ("4", "TT:mono", False),
-    ("8", "ST:mono", False),
-    ("8", "ST:med", False),
-    ("8", "ST-1:mono", False),
-    ("9", "STE:med", False),
+    ("1", "Falcon-4:256", True, "core"),
+    ("2", "Falcon-4:16", False, "core"),
+    ("3", "Falcon:65536", True, "colour"),
+    ("4", "TT:ttmed", False, "core"),
+    ("4", "TT:mono", False, "colour"),
+    ("8", "ST:mono", False, "core"),
+    ("8", "ST:med", False, "st"),
+    ("8", "ST-1:mono", False, "st"),
+    ("9", "STE:med", False, "st"),
 ]
 report = []
 
 
-def note(row, ok, what):
+def note(row, ok, what, group="core"):
+    """a result, with the row's trigger (core: the six every candidate runs)"""
+    what = "[%s] %s" % (group, what)
     report.append((row, ok, what))
     print("%s  row %s: %s" % ("ok  " if ok else "FAIL", row, what), flush=True)
+
+
+def wanted(row, group):
+    """a boot of the table's row, in the core six or run on its trigger"""
+    return "all" in WANT or row in WANT or group in WANT
 
 
 def crash_log(d):
@@ -87,8 +104,8 @@ def with_nvdi(on):
 
 
 def boots():
-    for row, spec, nvdi in BOOTS:
-        if WANT and row not in WANT:
+    for row, spec, nvdi, group in BOOTS:
+        if not wanted(row, group):
             continue
         with_nvdi(nvdi)
         name = "gate-%s" % spec.replace(":", "-").lower()
@@ -98,7 +115,7 @@ def boots():
         what = m.describe()
         ok = g.run_scenario(name, d, SMOKE, auto=g.LAUNCH, machine=spec)
         ok = ok and not crash_log(d)
-        note(row, ok, what + ("" if ok else " (see %s)" % os.path.join(OUT, name + ".log")))
+        note(row, ok, what + ("" if ok else " (see %s)" % os.path.join(OUT, name + ".log")), group)
     with_nvdi(False)
 
 
@@ -106,8 +123,9 @@ def xaaes():
     run = os.path.join(ROOT, "common", "tests", "xaaes", "run.py")
     steps = ("until EHV menu shown;until EHV library;ctrl ,;until EHV dialog settings;key 0x01;"
              "until EHV dialog-closed settings;ctrl q;until EHV quit-step out of the AES")
-    for row, mach, ext2 in (("5", "falcon", False), ("5", "tt", False), ("5", "falcon", True), ("6", "ct60", False)):
-        if WANT and row not in WANT:
+    for row, mach, ext2, group in (("5", "falcon", False, "mint"), ("5", "tt", False, "core"),
+                                   ("5", "falcon", True, "files"), ("6", "ct60", False, "files")):
+        if not wanted(row, group):
             continue
         name = "gate-xaaes-%s%s" % (mach, "-ext2" if ext2 else "")
         work = os.path.join(OUT, name)
@@ -137,13 +155,13 @@ def xaaes():
             mach, " with the guides on an ext2 drive" if ext2 else "")
         with open(work + ".out", "w") as f:
             f.write(r.stdout + r.stderr)
-        note(row, ok, what + ("" if ok else " (see %s.out, %s/hatari.log)" % (work, work)))
+        note(row, ok, what + ("" if ok else " (see %s.out, %s/hatari.log)" % (work, work)), group)
     note("6", True, "plain TOS on a 68060: machines.py has no such machine; the 68060 runs as XaAES's "
-         "ct60 (above); the FireBee stand-in's 68060 (row 7) has the standard build refuse") if not WANT or "6" in WANT else None
+         "ct60 (above); the FireBee stand-in's 68060 (row 7) has the standard build refuse", "files") if wanted("6", "files") else None
 
 
 def firebee():
-    if WANT and "7" not in WANT:
+    if not wanted("7", "fb"):
         return
     out = os.path.join(OUT, "gate-firebee")
     env = dict(os.environ, FIREBEE_STANDIN="FireBee:16,FireBee:256")
@@ -154,22 +172,23 @@ def firebee():
         f.write(r.stdout + r.stderr)
     lines = [l for l in r.stdout.splitlines() if l.startswith(("ok  ", "FAIL"))]
     for l in lines:
-        note("7", l.startswith("ok"), l[6:])
+        note("7", l.startswith("ok"), l[6:], "fb")
     if r.returncode != 0 and all(l.startswith("ok") for l in lines):
-        note("7", False, "firebee_test.py ended %d (see %s.log)" % (r.returncode, out))
+        note("7", False, "firebee_test.py ended %d (see %s.log)" % (r.returncode, out), "fb")
 
 
 def accessory():
-    if WANT and "10" not in WANT:
+    if wanted("10", "core"):
+        out = os.path.join(OUT, "gate-acc-st2")
+        r = subprocess.run(["python3", os.path.join(HERE, "hatari", "acc_files.py"), HDIR, out, "ST-2:mono"],
+                           capture_output=True, text=True)
+        ok = r.returncode == 0
+        with open(out + ".log", "w") as f:
+            f.write(r.stdout + r.stderr)
+        note("10", ok, "the accessory's first and second boot, " + machines.Machine("ST-2:mono", out).describe() +
+             ("" if ok else " (see %s.log)" % out), "core")
+    if not wanted("10", "st"):
         return
-    out = os.path.join(OUT, "gate-acc-st2")
-    r = subprocess.run(["python3", os.path.join(HERE, "hatari", "acc_files.py"), HDIR, out, "ST-2:mono"],
-                       capture_output=True, text=True)
-    ok = r.returncode == 0
-    with open(out + ".log", "w") as f:
-        f.write(r.stdout + r.stderr)
-    note("10", ok, "the accessory's first and second boot, " + machines.Machine("ST-2:mono", out).describe() +
-         ("" if ok else " (see %s.log)" % out))
     out = os.path.join(OUT, "gate-acc-small")
     r = subprocess.run(["python3", os.path.join(HERE, "hatari", "small_acc.py"), HDIR,
                         os.path.join(ROOT, "build", "fb", "ACOPEN.PRG"), out], capture_output=True, text=True)
@@ -177,14 +196,14 @@ def accessory():
         f.write(r.stdout + r.stderr)
     for l in r.stdout.splitlines():
         if l.startswith(("ok", "FAIL")):
-            note("10", l.startswith("ok"), l[6:])
+            note("10", l.startswith("ok"), l[6:], "st")
     if r.returncode != 0 and all(l.startswith("ok") for l in r.stdout.splitlines() if l.startswith(("ok", "FAIL"))):
-        note("10", False, "small_acc.py ended %d (see %s.log)" % (r.returncode, out))
+        note("10", False, "small_acc.py ended %d (see %s.log)" % (r.returncode, out), "st")
 
 
 def natfeats_off():
     """started, quit, no CRASH.LOG, and nothing said through NatFeats"""
-    if WANT and "12" not in WANT:
+    if not wanted("12", "core"):
         return
     with_nvdi(True)
     spec = machines.ERZ_MACHINE
