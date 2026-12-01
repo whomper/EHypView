@@ -33,15 +33,15 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
 - **Fewer releases, each carrying more** (decided 26 Nov 2026; guidelines 1.2; this replaces 23 Oct's
   release as soon as the work is done): no release for every single fix or feature. Changes gather on
   `main` and go out together when a body of work is complete, the fixes known at the time and the phase's
-  features, as one candidate through the gate and the hub's family check. Only a data-loss, security or
+  features, as one candidate through the gate and the AERA Orchestrator's family check. Only a data-loss, security or
   crash fault (or a breakage that stops users working) goes out on its own at once, with only that fix,
   its notes saying why. A fault a user reports is fixed with its rig case and rides the next release;
-  docs, CLAUDE.md and rig changes need none; the hub's shared fixes ride the next release unless it names
+  docs, CLAUDE.md and rig changes need none; the AERA Orchestrator's shared fixes ride the next release unless it names
   one as the exception.
 - **Nothing known is left in a queue behind a release** (decided 26 Nov 2026, for every app; guidelines
   1.2, AERA-Atari bf0b8d5, c8429a7): before a candidate goes to the gate, every known fault and pending
-  item that can be done within a few days is folded in. The candidate's message to the hub lists what was
-  left out and why, and the hub checks it before its go. A reported fault that is waiting goes into the
+  item that can be done within a few days is folded in. The candidate's message to the AERA Orchestrator lists what was
+  left out and why, and the AERA Orchestrator checks it before its go. A reported fault that is waiting goes into the
   release being prepared, not the one after. In maintenance mode this decides what a release carries, not
   whether there is one.
 - **Releases go out without asking the owner** (decided 23 Oct 2026; guidelines 1.2), once the candidate
@@ -65,11 +65,11 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
      the shipped layout (`make speed-test`, common/tools/profpad.py), one interleaved pair per row, more only
      for a flagged row: no row slower beyond a tick; fix it
      first, only the owner accepts one;
-  4. the candidate's commit and the results to the hub, which runs the family check and answers go or the
+  4. the candidate's commit and the results to the AERA Orchestrator, which runs the family check and answers go or the
      faults it found;
   5. then the release. A fault a user reports becomes a case in the rigs, in the release that fixes it.
 
-  Then give the owner the link in one line, with anything he has to do, and send the hub the link. Roll
+  Then give the owner the link in one line, with anything he has to do, and send the AERA Orchestrator the link. Roll
   back a bad release the same way. Decisions that are his still go to him first.
 - **Who decides what** (decided 31 Oct 2026; the guidelines' "Who decides what"). The owner's part, put
   to him before the work as a decision with a short context:
@@ -79,7 +79,7 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   - phases: work stays inside the phase he approved; at its end, one phase report (what it set out
     to do, what was done with the release links, what is left, the next phase as a proposal), and
     the next phase starts when he says so;
-  - priorities and conflicts between programs or sessions (through the hub, with its options and
+  - priorities and conflicts between programs or sessions (through the AERA Orchestrator, with its options and
     recommendation);
   - packages on the Pi and ports.
 
@@ -88,7 +88,7 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
 - **No app tests with another AERA program or accessory** (decided 8 Nov 2026; guidelines 1.2). This
   app's tests run it alone: nothing else AERA is loaded beside it, started by it or fetched for it
   (`getrelease.py` is not used here). What it does with another program is tested against a stand-in
-  this repo owns; the real programs together are the hub's family checks.
+  this repo owns; the real programs together are the AERA Orchestrator's family checks.
 - **Every new source file starts with the SPDX line and copyright** (see any `.c` file); a generator
   writes them into the files it makes.
 - **The name** reads "AERA | Erez Yaary" wherever it is given: copyright lines
@@ -114,7 +114,7 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
 - Write to the owner only when he has a decision to make, with a short context: no progress or in-between
   messages.
 - When presenting an analysis, give just the information, your assessment of it and what he should do.
-- Messages to the hub session stay as they are.
+- Messages to the AERA Orchestrator session stay as they are.
 
 ## EHypView
 
@@ -223,7 +223,7 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   event call) when it runs, else EHypView's own box. gui-test's bubble scenario runs common's
   stand-in (tests/notify's BUBBLE.PRG as BUBBLE.ACC).
 - Presses (guidelines 5.8, decided 1 Nov 2026): the program asks evnt_multi for one click (0x101; the
-  accessory two for now, the hub's call for 1.38: on TOS one lost a double click's second press;
+  accessory two for now, the AERA Orchestrator's call for 1.38: on TOS one lost a double click's second press;
   EHypView has no double click), a link, a library row or a Continue button is drawn chosen on the press (only
   the rows or links it left and took) and acted on when let go over it (`app_press`, common's
   `press_track` in src/gem/press.h); a library row moved 4 px while held is dragged (4.2). Buttons
@@ -241,13 +241,13 @@ EHypView is in maintenance mode while EWeb, EPDF and EPlay go to 1.0 (AERA-Atari
 section 8). Maintenance means no new features and no speed rounds of its own, nothing more (decided 17 Nov
 2026: "all applications must adhere to family rules and be notified. We will review whether they need to
 issue a release. Applications on maintenance does not mean they contain faults"):
-- Every family rule holds for EHypView as for the focus apps. The hub notifies each new or changed rule
+- Every family rule holds for EHypView as for the focus apps. The AERA Orchestrator notifies each new or changed rule
   and each shared fix, with what to do; do it, and keep `common/` synced to AERA-Atari's common branch
   (`tools/sync-common.sh`).
-- Whether a change needs a release is reviewed with the owner through the hub; a fault fix rides the next
+- Whether a change needs a release is reviewed with the owner through the AERA Orchestrator; a fault fix rides the next
   release unless it is the exception above (data loss, security, a crash), and the notes say why.
-- Nothing runs in the background; the session waits for the owner or the hub.
-- Only the owner's explicit word ends this mode. The hub passes it on quoting him.
+- Nothing runs in the background; the session waits for the owner or the AERA Orchestrator.
+- Only the owner's explicit word ends this mode. The AERA Orchestrator passes it on quoting him.
 
 **Lifted for two items (decided 19 Nov 2026: both items)** until both are released;
 maintenance then comes back:
@@ -259,11 +259,11 @@ maintenance then comes back:
    anyway?" stays as it is (decided 19 Nov 2026: unchanged): `[2][C:\NOWHERE isn't a folder on this
    Atari.|Look there anyway?][Keep|Change]`, Keep the default.
 The same gate as any release: the pairs against 2.7 (the D39 rows timed at the whole-desk layout), then
-the candidate to the hub for the family check.
+the candidate to the AERA Orchestrator for the family check.
 Done in 2.9 (20 Nov 2026): the speed rows (the ST's and the line scroll's times over the guidelines
 accepted by the owner, 20 Nov, named in tests/hatari/speed.py's ACCEPTED) and START as four radios. Back in
 maintenance mode. The help front page's pictures loaded more frugally (the accessory's heap on a 1 MB machine;
-the hub's (c), 20 Nov) was dropped on 26 Nov 2026: the accessory runs on 2 MB or more, and colour-test's ST-2
+the AERA Orchestrator's (c), 20 Nov) was dropped on 26 Nov 2026: the accessory runs on 2 MB or more, and colour-test's ST-2
 case shows both pictures at its first boot.
 
 **Lifted for the FireBee edition (decided 22 Nov 2026: the apps native on the FireBee;
@@ -272,7 +272,7 @@ FireBee and one for the ST, TT and Falcon, with the same names): `ehypview-x.y.z
 `ehypview-x.y-firebee.zip` with the same names, its `ehypview.prg` and `.acc` ColdFire code made by common's
 `tools/mkfirebee.py --elf build/atari/ehypview.elf` (build/fb, binary/firebee); the loose release files are
 the standard package's. Each build names the other package (`cpu_cf_alert` and `cpu_cf_acc_alert` in the
-68000 build, `cpu_alert` and `cpu_acc_alert` under `__mcoldfire__`; the owner's words through the hub, lines of
+68000 build, `cpu_alert` and `cpu_acc_alert` under `__mcoldfire__`; the owner's words through the AERA Orchestrator, lines of
 30 characters at most); an accessory on the wrong machine shows its alert from its Desk entry. Tests: the
 core under `qemu-m68k -cpu cfv4e` against the host's (`make cf-test`: the HYP reader, the index, the
 search), each build's alert on the wrong machine and each accessory's boot reaching the desktop
@@ -297,7 +297,7 @@ released; maintenance then comes back. Done in 2.11 (23 Nov 2026):
   the published notes (the Notes workflow, `.github/workflows/notes.yml`, cleaned 12 of 51).
 Back in maintenance mode.
 
-**2.12 (28 Nov 2026), a fault release** (the hub's go): the help front page on a 256-colour screen in the
+**2.12 (28 Nov 2026), a fault release** (the AERA Orchestrator's go): the help front page on a 256-colour screen in the
 accessory, reported on the reference configuration.
 - The pictures in the screen's pens of now: 2.11's one palette read at the start (`screen_palette`) counted
   for the first page laid out, the accessory's long after its boot, when the program in front may have set
@@ -306,44 +306,49 @@ accessory, reported on the reference configuration.
   asking ends) measures and saves as a close does; a picture lost for memory counts what it needed
   (`layout_short_take`); in the accessory a picture's planes are made in its unpacked block. colour-test's
   learns case (MODES=learns): both pictures from the second start on (the first start's 160 KB holds the
-  banner beside the index job: accepted by the hub).
+  banner beside the index job: accepted by the AERA Orchestrator).
 - With what main held since 2.11: common to 9fd1335, no accessory under 2 MB (2.1), its memory its own (2.2).
 - Speed: the IMAGES start on ST:med at 455-460 (layout; within the 485 accepted on 22 Nov) and the search
   letter on ST:mono at 52.5 (within the 55 of 23 Nov), named in tests/hatari/speed.py's ACCEPTED.
 Back in maintenance mode.
 
 **2.13 (30 Nov 2026), what main held** (decided 30 Nov 2026: release what is ready on main; maintenance
-lifted for this release only, the hub's go): the Desk entry `  E-Hyper View` (guidelines 1.1, AERA-Atari
+lifted for this release only, the AERA Orchestrator's go): the Desk entry `  E-Hyper View` (guidelines 1.1, AERA-Atari
 9723174); the About box's font put back (`font_again`); common to 48924ed; the gate's core six and how deep
 each rig runs (above); CI's host job with the m68k compiler. The gate: the six, the FireBee stand-in and
 ST-1's small_acc; the speed pairs against 2.12 with no row slower. Back in maintenance mode.
 
+**For the next release made anyway** (the AERA Orchestrator, 1 Dec 2026; AERA-Atari 03afdbe, common
+c92849c, guidelines 3.1, 3.2): the viewer and library windows (src/gem/menu.c, ehypview.c) onto common's
+ui/winset.c, the family's set of a program's windows (the front window, ^W round them all, ^U, a Window
+menu's entries), where it fits, with no behaviour change; gui-test covers it. Not a release of its own.
+
 ### UI backlog (the owner's UI decisions, 9 Nov 2026; AERA-Atari a261597, standards/ui)
 
 All done (2.0, 2.1 and 2.11; checked against the code 26 Nov 2026): the list stays as the record of where
-each one went. A new UI decision from the hub is taken the way the list's were: S items with a release made
+each one went. A new UI decision from the AERA Orchestrator is taken the way the list's were: S items with a release made
 anyway, H only if that release is otherwise untouched; every GEM release still passes the speed rig.
 1. Font... from View to Options, no key; ⇧^F goes (D6, MD2). S.
-2. Index leaves ^I (D2, MD13). S. The new key is still open: change nothing until the hub passes the owner's answer.
+2. Index leaves ^I (D2, MD13). S. The new key is still open: change nothing until the AERA Orchestrator passes the owner's answer.
 3. File: Close window, Next window, Quit, a line above the group and none inside it (MD8, MD9). S.
 4. Help: the guide item reads `EHypView help` with no key, and `Keys...` is added; the Help key still
    shows the hypertext's own help page (D10, D11, MG5, MD4). H.
 5. The asks (`[ Keep |Change]` and the like) get a black title band (D22, C4). H. Alert padding waits
-   for the hub (C19); "Look there anyway?" stays as it is (decided 19 Nov 2026).
+   for the AERA Orchestrator (C19); "Look there anyway?" stays as it is (decided 19 Nov 2026).
 6. The viewer's first window on the whole desk (D39, W11). S. Further viewers cascaded (done in 2.11).
 7. INF: `FONT=name` and `POINT=pt` become `FONT=name,points`, `POINT=` read once (D43, D44, W18). S.
    `PANES=` and the library's `WINDOW=`, written only when changed (decided 22 Nov 2026; done in 2.11).
 8. Clipboard: `Copied to the clipboard.` for `The page is on the clipboard.` (D50, W17). S.
 9. A disabled toolbar button drawn as the AES's DISABLED, not the dim pattern (W2). S.
-10. Arrows and Shift+Up/Down page `rows - 1` (W5). S; waits for the hub (key_shift).
+10. Arrows and Shift+Up/Down page `rows - 1` (W5). S; waits for the AERA Orchestrator (key_shift).
 11. The library window handles `WM_BOTTOMED` (W13). S.
 12. Build with `-DDLG_CLICK` (C16). S.
-13. Tooltips from the shared tooltip.c, 0.7 s for 1 s (D18, MD21, W19). S; waits for the hub. Window
-    arrows to the pane under the pointer (D37); waits for the hub.
+13. Tooltips from the shared tooltip.c, 0.7 s for 1 s (D18, MD21, W19). S; waits for the AERA Orchestrator. Window
+    arrows to the pane under the pointer (D37); waits for the AERA Orchestrator.
 
 Nothing to do: the toolbar's look and behaviour (D33), About first in the ≡ menu, Insert opens the menu.
 
-**Alignment (decided 10 Nov 2026): maintenance mode lifted for it** until the hub says it is done.
+**Alignment (decided 10 Nov 2026): maintenance mode lifted for it** until the AERA Orchestrator says it is done.
 2.0 (11 Nov) carried items 1, 2 (Index on ⇧^T), 3, 4 and 8, with the crash catcher's XBRA fix and
 the shared code synced. The rest goes out as 2.1, with the build writing lowercase names (6.6). On main
 for 2.1: the pop-ups on `popup_m`, Settings' choices on `popup_over` (D15, D27); the name asks under a band
