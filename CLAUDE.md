@@ -321,7 +321,12 @@ ST-1's small_acc; the speed pairs against 2.12 with no row slower. Back in maint
 **For the next release made anyway** (the AERA Orchestrator, 1 Dec 2026; AERA-Atari 03afdbe, common
 c92849c, guidelines 3.1, 3.2): the viewer and library windows (src/gem/menu.c, ehypview.c) onto common's
 ui/winset.c, the family's set of a program's windows (the front window, ^W round them all, ^U, a Window
-menu's entries), where it fits, with no behaviour change; gui-test covers it. Not a release of its own.
+menu's entries), where it fits, with no behaviour change; gui-test covers it. And the Settings
+standard's second part (decided 2 Dec 2026; AERA-Atari 3e296d3, common b13dbef; no
+Secure page here): a row of air above Cancel and OK, and nothing of a page left behind when switching:
+`settings_run` given the rows the fullest page needs plus that row, `settings_crowded` 0 in the tests,
+and a rig switching General, Library, General compared with each page opened fresh. Neither is a release
+of its own.
 
 ### UI backlog (the owner's UI decisions, 9 Nov 2026; AERA-Atari a261597, standards/ui)
 
