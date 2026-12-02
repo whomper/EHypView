@@ -7,16 +7,16 @@ Atari programs come with, as a program or a desk accessory, and is the viewer th
 
 **Highlights**
 
-- **Finds every hypertext by itself:** your folders and `ST-GUIDE.INF`'s, `\GUIDES` on every drive, indexed in the background.
-- **A library with one search box:** grouped by subject; page names at once, the full text on Return.
+- **Finds every hypertext by itself:** your folders, `ST-GUIDE.INF`'s and `\GUIDES` on every drive, indexed in the background.
+- **A library with one search box:** by subject, as an outline or in panes; page names at once, the full text on Return.
 - **Links that lead somewhere:** into any hypertext in the index; a broken one suggests the closest names.
 - **Help for your other programs:** installed as `ST-GUIDE.ACC`, it answers every program's Help key.
 - **Pages as they were written:** styled text, links, lines, boxes and pictures, with unlimited history.
 - **Colour in every mode:** 4 to 256 colours, true colour and mono, dithered where colours are few.
 - **Tabs, windows and bookmarks:** up to eight tabs a window and six windows; bookmarks on ^D.
-- **A toolbar** with tooltips (in BubbleGEM's bubble when it runs), and the history on the right button.
-- **Your choice of font:** the system font or any monospaced GDOS font, in any size.
-- **Modern but Atari:** program or accessory, right-click menus, drag and drop, the clipboard, iconify.
+- **Quick on a plain ST:** pages open and scroll fast at 8 MHz, timed against every release.
+- **On the FireBee too:** its own package, with the program and the accessory built for the ColdFire.
+- **Modern but Atari:** a program, or an accessory on 2 MB or more; a toolbar with tooltips, right-click menus, drag and drop, the clipboard, iconify, any monospaced GDOS font.
 
 ![EHypView on a Falcon: the library, as an outline, lists the AERA programs' guides by subject over the viewer, which shows a page of EHypView's own guide under its toolbar](docs/screenshot.png)
 
