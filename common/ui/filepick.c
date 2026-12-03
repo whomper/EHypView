@@ -561,7 +561,14 @@ static void row_at(int r, GRECT *clip)
 		f.h = fh;
 		frame(&f, c);
 		line_col(f.x + 2, f.y - 2, f.x + 5, f.y - 2, c);
-		name_at(x + 2 * gl_wchar + 4, y, e->name, lr.x + w - 4 - 8 * gl_wchar, fl);
+#ifdef FP_PLACES
+		if (IN_PLACE && PLACE->shown) {	/* (the place's own names: UTF-8 for the Library, as its documents') */
+			char nm[DL_NAME];
+			PLACE->shown(e->name, nm, sizeof(nm));
+			name_at(x + 2 * gl_wchar + 4, y, nm, lr.x + w - 4 - 8 * gl_wchar, fl);
+		} else
+#endif
+			name_at(x + 2 * gl_wchar + 4, y, e->name, lr.x + w - 4 - 8 * gl_wchar, fl);
 	} else {
 		dl_size_text(e->size, sz);
 		name_at(x + 2 * gl_wchar + 4, y, e->name, lr.x + w - 4 - (short)(9 + strlen(sz)) * gl_wchar, fl);
@@ -870,18 +877,28 @@ static void pop_folders(char recent[FP_RECENT][FP_PATH])
 	int ok = PLACE && PLACE->ready() > 0;
 	for (i = 0; i < FP_RECENT && recent[i][0]; i++) {
 		size_t len = strlen(recent[i]);
-		const char *tick = "";
+		const char *tick = "", *r = recent[i];
+#ifdef FP_PLACES
+		char rshown[FP_PATH];
+#endif
 		if (recent[i][1] != ':' && !(ok && place_dir(recent[i])))
 			continue;		/* (the place's, while it isn't there) */
+#ifdef FP_PLACES
+		if (recent[i][1] != ':' && PLACE->shown) {	/* (a place's folder: its names as the list shows them) */
+			PLACE->shown(recent[i], rshown, sizeof(rshown));
+			r = rshown;
+			len = strlen(r);
+		}
+#endif
 		at[n] = (short)i;
 		if (!strcmp(recent[i], dir_now)) {	/* the folder shown is the ticked one */
 			tick = "\x08";
 			sel = n;
 		}
 		if (len <= 38)
-			snprintf(lab[n], sizeof(lab[n]), "%s%s", tick, recent[i]);
+			snprintf(lab[n], sizeof(lab[n]), "%s%s", tick, r);
 		else
-			snprintf(lab[n], sizeof(lab[n]), "%s...%s", tick, recent[i] + len - 35);
+			snprintf(lab[n], sizeof(lab[n]), "%s...%s", tick, r + len - 35);
 		p[n] = lab[n];
 		n++;
 	}
