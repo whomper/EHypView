@@ -224,22 +224,27 @@ and its Font dialog lists the fonts it knows "from the next start".
 holds, on two pages. OK keeps the changes, Cancel (or Undo, or Esc) forgets them; in a folder's
 field Esc empties the field instead, as in every GEM dialog.
 
-- **General:** when the accessory looks through the library: **When first opened** (the first time
-  you open it, or a program asks it for a page), **At start**, **After a minute** or **After 5
-  minutes**. It takes effect at the next start. The program looks as it starts. Under it,
-  EHypView's folder: where the library's index (`EHYPVIEW.IDX`) and the fonts measured
-  (`EHYPVIEW.FNT`) are kept, the folder `EHYPVIEW.PRG` is in. Where the system draws
-  dialogs in 3D (TOS 4, MagiC, N.AES, XaAES, EmuTOS in colour), EHypView's dialogs and alerts are
-  in 3D, as every other program's. Last, **Write a log (EHYPVIEW.LOG)**, the same setting as
-  **Options > Write a log**: ticked, the program writes the steps of quitting to `EHYPVIEW.LOG`
-  next to it, for when the machine stops on the way out. It is off until you tick it, and then
-  nothing is written. `CRASH.LOG` is written only after a crash, whatever this says.
-- **Library:** its layout, **Outline** or **Two panes** (see [the library](#the-library)); up to
-  three more folders to look for hypertexts in, each with its subfolders. A folder's field holds
-  a path of up to 128 characters, more than it shows: it scrolls as you type, the cursor keys
-  move in it (with Shift, to its start or end), and ^C ^X ^V copy, cut and paste the whole
-  path. A folder that isn't there is asked about: **Keep** it (a drive you put in later), or **Change** it. OK with new
-  folders looks through the library again.
+- **General:** when the accessory looks through the library: **Opened** (the first time you open it,
+  or a program asks it for a page), **At start**, **1 minute** or **5 minutes** after the Atari
+  starts. It takes effect at the next start; the program always looks as it starts. Another number
+  of seconds put in `EHYPVIEW.INF` by hand is shown under the choices, and kept until you pick one.
+- **Library:** its **Layout**, **Outline** or **Two panes** (see [the library](#the-library)), and
+  up to three folders to **Also look for hypertexts in**. Each is looked through with its
+  subfolders, as well as the folders `ST-GUIDE.INF` names (`PATHS`, `HYPFOLD`, `REF`) and `\GUIDES`
+  and `\GEMSYS\GUIDES` on every drive. A folder's field holds a path of up to 128 characters, more
+  than it shows: it scrolls as you type, the cursor keys move in it (with Shift, to its start or
+  end), and ^C ^X ^V copy, cut and paste the whole path. A folder that isn't there is asked about:
+  **Keep** it (a drive you put in later), or **Change** it. OK with new folders looks through the
+  library again.
+
+EHypView keeps the library's index (`EHYPVIEW.IDX`) and the fonts it measured (`EHYPVIEW.FNT`) in
+its own folder, the one `EHYPVIEW.PRG` is in (`FOLDER=` in `EHYPVIEW.INF` names another). Where the
+system draws dialogs in 3D (TOS 4, MagiC, N.AES, XaAES, EmuTOS in colour), EHypView's dialogs and
+alerts are in 3D too.
+
+**Options > Write a log** (not in Settings): ticked, the program writes the steps of quitting to
+`EHYPVIEW.LOG` next to it, for when the machine stops on the way out. It is off until you tick it.
+`CRASH.LOG` is written only after a crash, whatever this says.
 
 The font is chosen with **Options > Font...**, and bookmarks from the Bookmarks menu.
 

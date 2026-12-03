@@ -622,12 +622,12 @@ WINDOWMENU, OPTIONS, HELPMENU = (440, 9), (508, 9), (568, 9)
 # START= popup on General; on Library the layout's popup and its second
 # choice (a pop-up opens over its button, the choice shown on it: the
 # second just below), the first folder field
-SET_LIBRARY, SET_FIELD = (135, 187), (300, 237)
+# (a page from row 2 under no heading, decided 3 Dec 2026: the dialog 13 rows)
+SET_LIBRARY, SET_FIELD = (135, 227), (300, 245)
 # General: START's radios (D24; decided 19 Nov 2026), "At start" and "1 minute"
-SET_START_NOW, SET_START_MIN = (332, 203), (416, 203)
-SET_LAYOUT_PANES = (428, 177)    # Library: the "Two panes" radio (5.6)
-SET_LOG = (300, 342)            # General: "Write a log (EHYPVIEW.LOG)", its words
-SET_ORIGIN = (89, 102)          # where the dialog is on 640 x 480, which SET_* are measured on
+SET_START_NOW, SET_START_MIN = (332, 211), (416, 211)
+SET_LAYOUT_PANES = (428, 185)    # Library: the "Two panes" radio (5.6)
+SET_ORIGIN = (89, 142)          # where the dialog is on 640 x 480, which SET_* are measured on
 
 
 def item(title, n):
@@ -759,8 +759,7 @@ MOUSE_STEPS = [
     # and looks through the library again. The third is longer than its field shows (5.4), typed with an X in
     # front that ClrHome and Delete take away at its start, then its end
     # added after Shift+Right: the whole of it is kept
-    ([item(OPTIONS, 0)], ["menu settings", "dialog settings *"]),
-    ([("click",) + SET_LOG], ["settings-log on"]),           # Write a log (6.5): off until ticked
+    ([item(OPTIONS, 0)], ["menu settings", "dialog settings *", "settings-crowded 0"]),
     ([("click",) + SET_START_NOW], ["settings-start now"]),  # START's "At start" radio
     ([("click",) + SET_LIBRARY], ["settings-page library"]),
     ([("click",) + SET_LAYOUT_PANES], ["settings-layout panes"]),
@@ -775,12 +774,13 @@ MOUSE_STEPS = [
     ([RETURN], ["alert no-folder C:\\NOWHERE"]),
     ([RETURN], ["alert-closed no-folder keep", "alert no-folder " + LONG]),
     ([RETURN], ["alert-closed no-folder keep", "dialog-closed settings ok", "settings START now",
-                "settings LIBRARY panes", "settings LOG 1", "settings PATHS C:\\FIXT\\SUB;C:\\NOWHERE;" + LONG,
+                "settings LIBRARY panes", "settings PATHS C:\\FIXT\\SUB;C:\\NOWHERE;" + LONG,
                 "index again", "index 5 guides"]),
-    # the same setting in Options, ticked there too: off, and on again
-    # (a second after the index: a menu title pressed in the job's last
-    # turn opened nothing on a Falcon, the item's click then the toolbar's)
-    ([("wait", 1), item(OPTIONS, 3)], ["menu log", "log off"]),
+    # Write a log, in the Options menu only (decided 3 Dec 2026): off until
+    # ticked, on, off and on again (a second after the index: a menu title
+    # pressed in the job's last turn opened nothing on a Falcon)
+    ([("wait", 1), item(OPTIONS, 3)], ["menu log", "log on"]),
+    ([item(OPTIONS, 3)], ["menu log", "log off"]),
     ([item(OPTIONS, 3)], ["menu log", "log on"]),
     # the guide, when it is nowhere: where to put it
     ([item(HELPMENU, 0)], ["menu guide", "alert no-guide"]),
@@ -1135,7 +1135,7 @@ def st_field():
 # so a second press 70 or 150 ms later is never taken for the first's
 # release: a double click on a page, then a click on one page and at
 # once on the other, both seen; on an ST and on the owner's Falcon with NVDI
-SET_GENERAL = (135, 147)
+SET_GENERAL = (135, 187)            # (with SET_ORIGIN and the others: the dialog 13 rows, decided 3 Dec 2026)
 
 
 def quick_steps(gap, pair=True):
@@ -1308,6 +1308,47 @@ def inf_same():
         xvfb.terminate()
 
 
+PAGE_SEEN = {}
+
+
+def page_shot(page):
+    """the Settings page's area (from the list's right edge to the dialog's,
+    row 2 to the row of air; measured from "dialog settings X Y") once the
+    screen is still: the first time kept, every later time compared with it"""
+    def step(rig):
+        at = [ev.split()[2:4] for ev in rig.events() if ev.startswith("dialog settings ")]
+        if not at:
+            return False
+        rig.press(("still", 5))
+        shot = os.path.abspath(os.path.join(OUT, "page-%s.bmp" % page))
+        if os.path.exists(shot):
+            os.remove(shot)
+        rig.send("hatari-debug screenshot %s" % shot)
+        deadline = time.time() + 10
+        while time.time() < deadline and not (os.path.exists(shot) and os.path.getsize(shot) > 0):
+            time.sleep(0.5)
+        time.sleep(1)
+        data = open(shot, "rb").read()
+        off = struct.unpack_from("<I", data, 10)[0]
+        w, h, _, bpp = struct.unpack_from("<iiHH", data, 18)
+        step_, top_down, h = bpp // 8, h < 0, abs(h)
+        stride = (w * step_ + 3) & ~3
+        x0, y0 = int(at[-1][0]) + 14 * 8 + 4, int(at[-1][1]) + 2 * 16
+        x1, y1 = x0 + 42 * 8 - 8, y0 + 8 * 16
+        if y1 > h or x1 > w:                        # an ST's 640 x 400: rows of 16 still
+            y1, x1 = min(y1, h), min(x1, w)
+        area = b"".join(data[off + (y if top_down else h - 1 - y) * stride + x0 * step_:
+                             off + (y if top_down else h - 1 - y) * stride + x1 * step_] for y in range(y0, y1))
+        if page not in PAGE_SEEN:
+            PAGE_SEEN[page] = area
+            print("      Settings' %s page: kept as it was drawn first" % page)
+            return True
+        same = PAGE_SEEN[page] == area
+        print("%s  Settings' %s page after a switch: as it was drawn first" % ("ok  " if same else "FAIL", page))
+        return same
+    return step
+
+
 # the dialogs' look (guidelines 5.6): 3D wherever the AES draws it (TOS 4,
 # EmuTOS in colour), flat on TOS 1 to 3 (and EmuTOS in fewer colours),
 # with no setting for it (27 Oct): an EHYPVIEW.INF that still has
@@ -1315,8 +1356,16 @@ def inf_same():
 # screenshots show Settings' two pages (START's radios, D24), the Font dialog and an alert (look-01, -02, -03, -05, -08)
 LOOK_STEPS = [
     ([], ["menu shown", "page %s Main" % BASIC, "index 5 guides"]),
-    ([item(OPTIONS, 0)], ["menu settings", "dialog settings *", "settings-look *"]),
+    ([item(OPTIONS, 0)], ["menu settings", "dialog settings *", "settings-look *", "settings-crowded 0"]),
+    # a page switch leaves nothing of the page before (decided 2 Dec 2026): General as it
+    # opened, then Library, General and Library again, each page's area as it was the first time
+    (page_shot("general"), []),
     (in_settings(("click",) + SET_LIBRARY), ["settings-page library"]),
+    (page_shot("library"), []),
+    (in_settings(("click",) + SET_GENERAL), ["settings-page general"]),
+    (page_shot("general"), []),
+    (in_settings(("click",) + SET_LIBRARY), ["settings-page library"]),
+    (page_shot("library"), []),
     (in_settings(("click",) + SET_GENERAL), ["settings-page general"]),
     (in_settings(("click",) + SET_START_MIN), ["settings-start 60"]),   # START's radios (D24)
     ([UNDO], ["dialog-closed settings cancel"]),        # (Esc would empty a folder field)

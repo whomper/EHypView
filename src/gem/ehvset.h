@@ -11,14 +11,14 @@
 #define SETTINGS_START 1               /* START= changed */
 #define SETTINGS_PATHS 2               /* PATHS= changed: look through the library again */
 #define SETTINGS_LAYOUT 4              /* LIBRARY= changed: the library's layout */
-#define SETTINGS_LOG 8                 /* LOG= changed: Write a log */
 
 /*
- * Settings... (^,): inf_path is EHYPVIEW.INF, folder EHypView's folder
- * (FOLDER=, shown). What OK changed is written to the file; returns the
- * SETTINGS_* of what changed, 0 for Cancel (Esc, Undo) or nothing.
+ * Settings... (^,): inf_path is EHYPVIEW.INF. What OK changed is written to
+ * the file; returns the SETTINGS_* of what changed, 0 for Cancel (Esc, Undo)
+ * or nothing. Write a log (LOG=) is the Options menu's alone (decided 3 Dec
+ * 2026: no Advanced settings in the dialog).
  */
-int ehv_settings(const char *inf_path, const char *folder);
+int ehv_settings(const char *inf_path);
 
 #define SETTINGS_LOG_NOTE "Write a log: 1 writes EHYPVIEW.LOG (the steps of quitting) next to the program, " \
 	"0 writes none (the guidelines 6.5)"
