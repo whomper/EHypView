@@ -1522,15 +1522,45 @@ static const char *window_title(void *app)
 	return t;
 }
 
-static void window_menu(void)
+/*
+ * written again only when what it shows may have changed (the window in
+ * front, a window opened or closed, a viewer's page): winset_menu asks the
+ * AES for the front window, and update_menu runs after every event
+ */
+struct menu_seen {
+	short top, h[MAX_VIEWERS];
+	int n;
+	long opened;
+	const void *doc[MAX_VIEWERS], *page[MAX_VIEWERS];
+};
+
+static void window_menu(short top)
 {
 	static MBAR_ITEM items[MENU_WINDOWS + 1];
 	static char text[MENU_WINDOWS][WINSET_TITLE];
+	static struct menu_seen seen;
+	static int seen_ok;
+	struct menu_seen now;
 	const char *title[MENU_WINDOWS];
 	int i, n, front;
 
 	if (!has_menu)
 		return;
+	memset(&now, 0, sizeof now);
+	now.top = top;
+	now.n = wins.n;
+	now.opened = wins.opened;
+	for (i = 0; i < MAX_VIEWERS; i++)
+		if (viewers[i].used && viewers[i].h > 0)
+		{
+			now.h[i] = viewers[i].h;
+			now.doc[i] = viewers[i].view.doc;
+			now.page[i] = viewers[i].view.page;
+		}
+	if (seen_ok && !memcmp(&now, &seen, sizeof now))
+		return;
+	seen = now;
+	seen_ok = 1;
 	n = winset_menu(&wins, items, text, win_listed, MENU_WINDOWS, CMD_WIN0, window_title, &front, NULL);
 	if (win_listed[0] == NULL)
 		n = 0;                             /* "No window", greyed */
@@ -2653,7 +2683,7 @@ static void update_menu(void)
 		menu_icheck(menu.tree, obj, (short) write_log);
 		log_ticked = (signed char) write_log;
 	}
-	window_menu();
+	window_menu(top);
 }
 
 static void log_font(void)
