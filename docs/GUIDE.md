@@ -199,7 +199,7 @@ hypertext's "quit" link closes its own window.
 
 The **Window** menu lists EHypView's windows, the oldest first: each viewer by the title of its page,
 and the library as Hypertexts. The one in front is ticked; choosing another brings it to the front,
-as **File > Next window** (^W) does in turn. The accessory has no menu bar: there ^W goes round them.
+as **File > Next window** (^W) does, bringing the one longest behind the others. The accessory has no menu bar: there ^W goes round them.
 
 ## Fonts
 
@@ -321,7 +321,7 @@ Most menu items have a key, shown beside them in the menu.
 | ^+ / ^- | larger / smaller text (on the keypad, or ^= and ^-) |
 | ^, | settings |
 | ^U | close the tab in front, or the window with its last |
-| ^W | the next of EHypView's windows in front, in turn |
+| ^W | the one of EHypView's windows longest behind the others to the front |
 | Esc | in the library, empty the search; in a dialog's field, empty it; in a dialog without one, cancel |
 | ^Q | quit (the accessory: close its windows) |
 

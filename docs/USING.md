@@ -119,7 +119,7 @@ aren't kept when the window closes.
 | ^O | open a hypertext |
 | ^C | copy the page, as text, to the clipboard |
 | ^U / ^Q | close the top window / quit |
-| ^W | the next window on top, in turn |
+| ^W | the window longest behind the others on top |
 | ^+ / ^- (on the keypad, or ^= and ^-) | larger / smaller text |
 | ^, | settings |
 
