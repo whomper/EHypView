@@ -192,14 +192,16 @@ to the page its link was on.
 
 ## Several windows
 
-Each viewer window has its own page, history and place on the page. **File > New window** (^N) opens
+Each viewer window has its own page, history and place on the page. **Window > New window** (^N) opens
 the page shown in another; ⇧-click opens a link in one. Up to six are open at once, each a little
 below and to the right of the last. The menu commands act on the window in front, and a
 hypertext's "quit" link closes its own window.
 
-The **Window** menu lists EHypView's windows, the oldest first: each viewer by the title of its page,
-and the library as Hypertexts. The one in front is ticked; choosing another brings it to the front,
-as **File > Next window** (^W) does, bringing the one longest behind the others. The accessory has no menu bar: there ^W goes round them.
+The **Window** menu holds **New window** (^N), **Close window** (^U) and **Next window** (^W), and
+under them EHypView's windows, the oldest first: each viewer by the title of its page, and the library
+as Hypertexts. The one in front is ticked; choosing another brings it to the front, as **Next window**
+does, bringing the one longest behind the others. The accessory has no menu bar: there ^W goes round
+them.
 
 ## Fonts
 

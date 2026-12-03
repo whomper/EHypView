@@ -155,7 +155,14 @@ static void test_tree(short cw, short ch, short sw, short sh)
 			"A window title much longer than the Window menu shows it" };
 		short w0 = menu_object(&m, CMD_WIN0), wdrop = t[w0 + MENU_WINDOWS - 1].ob_next;
 
-		CHECK(w0 > 0 && t[wdrop].ob_type == G_BOX && t[wdrop].ob_head == w0);
+		short nw = menu_object(&m, CMD_NEWWIN), quit = menu_object(&m, CMD_QUIT);
+
+		/* the windows' commands in it, a line, then the windows; File's
+		   Quit last (decided 3 Dec 2026) */
+		CHECK(w0 > 0 && t[wdrop].ob_type == G_BOX && t[wdrop].ob_head == nw);
+		CHECK(menu_object(&m, CMD_CLOSE) == nw + 1 && menu_object(&m, CMD_NEXTWIN) == nw + 2 && w0 == nw + 4);
+		CHECK(text(&t[nw + 3])[0] == '-' && (t[nw + 3].ob_state & DISABLED));
+		CHECK(t[t[quit].ob_next].ob_tail == quit && text(&t[quit - 1])[0] == '-');
 		menu_windows(&m, three, 3, 1);
 		CHECK(strncmp(text(&t[w0]), "   A - Main ", 12) == 0);
 		CHECK(strncmp(text(&t[w0 + 1]), "  Hypertexts ", 13) == 0);
@@ -164,12 +171,12 @@ static void test_tree(short cw, short ch, short sw, short sh)
 		CHECK(!(t[w0].ob_state & CHECKED) && (t[w0 + 1].ob_state & CHECKED) && !(t[w0 + 2].ob_state & CHECKED));
 		for (i = 0; i < MENU_WINDOWS; i++)
 			CHECK(!(t[w0 + i].ob_flags & HIDETREE) == (i < 3));
-		CHECK(t[wdrop].ob_height == 3 * ch);
+		CHECK(t[wdrop].ob_height == (4 + 3) * ch);
 		menu_windows(&m, three, 0, -1);
 		CHECK(strncmp(text(&t[w0]), "  No window ", 12) == 0 && (t[w0].ob_state & DISABLED));
-		CHECK(!(t[w0].ob_flags & HIDETREE) && (t[w0 + 1].ob_flags & HIDETREE) && t[wdrop].ob_height == ch);
+		CHECK(!(t[w0].ob_flags & HIDETREE) && (t[w0 + 1].ob_flags & HIDETREE) && t[wdrop].ob_height == (4 + 1) * ch);
 		menu_windows(&m, three, 1, -1);
-		CHECK(!(t[w0].ob_state & (DISABLED | CHECKED)) && t[wdrop].ob_height == ch);
+		CHECK(!(t[w0].ob_state & (DISABLED | CHECKED)) && t[wdrop].ob_height == (4 + 1) * ch);
 	}
 	CHECK(strcmp(menu_command_name(CMD_LINKWIN), "link-window") == 0);
 	/* the titles in the guidelines' order */

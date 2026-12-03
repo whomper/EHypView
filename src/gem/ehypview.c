@@ -3033,7 +3033,6 @@ static void bar_menu(short x, short y)
 	} all[] = {
 		{ "About EHypView...", NULL, CMD_ABOUT },
 		{ "-", NULL, CMD_NONE },
-		{ "New window", "^N", CMD_NEWWIN },
 		{ "Open hypertext...", "^O", CMD_OPEN },
 		{ "Library and search", "^L", CMD_LIBRARY },
 		{ "-", NULL, CMD_NONE },
@@ -3042,14 +3041,17 @@ static void bar_menu(short x, short y)
 		{ "-", NULL, CMD_NONE },
 		{ "Larger text", "^+", CMD_LARGER },
 		{ "Smaller text", "^-", CMD_SMALLER },
+		{ "-", NULL, CMD_NONE },
+		{ "New window", "^N", CMD_NEWWIN },     /* the bar's Window (decided 3 Dec 2026) */
+		{ "Close window", "^U", CMD_CLOSE },
+		{ "Next window", "^W", CMD_NEXTWIN },
+		{ "-", NULL, CMD_NONE },
 		{ "Settings...", "^,", CMD_SETTINGS },
 		{ "Font...", NULL, CMD_FONT },
 		{ "-", NULL, CMD_NONE },
 		{ "EHypView help", NULL, CMD_GUIDE },
 		{ "Keys...", NULL, CMD_KEYS },
 		{ "-", NULL, CMD_NONE },
-		{ "Close window", "^U", CMD_CLOSE },
-		{ "Next window", "^W", CMD_NEXTWIN },
 		{ "Quit", "^Q", CMD_QUIT }
 	};
 	enum { N = sizeof(all) / sizeof(all[0]) };
