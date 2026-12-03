@@ -61,6 +61,7 @@
 #include "library.h"
 #include "version.h"
 #include "theme.h"
+#include "winset.h"
 
 #define VA_START   0x4711
 #define AC_HELP    1025
@@ -109,7 +110,6 @@ typedef struct {
 	view_parked *tabs;             /* TABS_MAX, from the heap with the second tab
 	                                  (2 KB less of the accessory resident);
 	                                  tabs[front] unused */
-	unsigned long opened;          /* the Window menu's order (0: not counted yet) */
 	short work[4];                 /* WF_WORKXYWH as last asked (work_raw) */
 	unsigned work_gen;             /* ...while work_gen is this */
 } viewer;
@@ -120,7 +120,12 @@ static int scroll_only;                /* this turn's events that only scrolled 
 static int about_made;                 /* the About box's icon made ahead (about_ready) */
 
 #define MAX_VIEWERS 6
-static unsigned long win_clock;         /* the Window menu: windows in the order opened */
+/* EHypView's windows (common's ui/winset.c, the guidelines' 3.1 and 3.2):
+   the viewers (their viewer) and the library (LIB_WIN), in the order they
+   were last in front, for ^W, ^U and the Window menu */
+static WINSET wins;
+static char lib_win;
+#define LIB_WIN ((void *) &lib_win)
 #if MAX_VIEWERS + 1 != MENU_WINDOWS
 #error the Window menu has a line for each viewer and the library
 #endif
@@ -1296,7 +1301,7 @@ static void open_window(void)
 	if (cur->h > 0)
 	{
 		restore();
-		wind_set(cur->h, WF_TOP, cur->h, 0, 0, 0);
+		app_window_top(cur->h);
 		return;
 	}
 	cur->h = wind_create(icon_kind(WKIND), desk_x, desk_y, desk_w, desk_h);
@@ -1382,9 +1387,16 @@ static void open_window(void)
 	set_sliders();
 	planning = 0;
 	wind_open(cur->h, x, y, w, h);
+	if (winset_add(&wins, cur->h, cur) < 0)
+	{
+		wind_close(cur->h);
+		wind_delete(cur->h);
+		cur->h = -1;
+		alert(1, "[3][There's no memory left for|another window. Close one|and try again.][ OK ]");
+		return;
+	}
 	last_place[0] = x;                 /* the next one cascades from it */
 	last_place[1] = y;
-	cur->opened = ++win_clock;         /* the Window menu's order */
 	{
 		char at[32];
 
@@ -1420,6 +1432,7 @@ static void close_window(void)
 	{
 		if (is_acc)
 			av_window(cur->h, 0);
+		winset_remove(&wins, cur->h);
 		wind_close(cur->h);
 		wind_delete(cur->h);
 		log_event("closed", "viewer", NULL);
@@ -1441,136 +1454,117 @@ static void close_window(void)
 	app_window_closed();
 }
 
-/*
- * ^W (the guidelines, 3.2): the next of EHypView's own windows on top,
- * the viewers in turn and then the library, round again; with one
- * window open nothing.
- */
-/*
- * The Window menu (decided 14 Nov 2026; EWeb 1.11's): EHypView's windows,
- * the viewers by their pages' titles and the library, oldest first, the one in
- * front ticked; one chosen comes to the front as Next window brings it.
- * Its lines are written in the menu's tree after each event (update_menu):
- * the AES shows them the next time the menu drops, so no call is made.
- */
-static unsigned long lib_opened;
-static short win_handle[MENU_WINDOWS];  /* each line's window, as last written */
-
-static void window_menu(short top)
+/* a window of ours to the front, and the set told (winset_topped) */
+void app_window_top(short h)
 {
-	static char label[MENU_WINDOWS][MENU_WIN_LABEL + 4];
+	wind_set(h, WF_TOP, h, 0, 0, 0);
+	winset_topped(&wins, h);
+}
+
+void app_window_opened(short h)
+{
+	if (winset_add(&wins, h, LIB_WIN) < 0)
+		alert(1, "[3][There's no memory left for|another window. Close one|and try again.][ OK ]");
+}
+
+void app_window_gone(short h)
+{
+	winset_remove(&wins, h);
+}
+
+/* the window ^W or the Window menu brought to the front: the viewer to
+   work on, and the tests told which (line: the menu's, 0 for ^W) */
+static void came_to_front(void *app, const char *what, int line)
+{
+	char k[8];
+
+	if (app == LIB_WIN)
+	{
+		if (line > 0)
+			sprintf(k, "%d", line);
+		log_event(what, "library", line > 0 ? k : NULL);
+		return;
+	}
+	cur = app;
+	sprintf(k, "%d", line > 0 ? line : (int) (cur - viewers) + 1);
+	log_event(what, "viewer", k);
+}
+
+/*
+ * The Window menu (decided 14 Nov 2026; EWeb 1.11's; common's winset_menu):
+ * EHypView's windows, the viewers by their pages' titles and the library,
+ * oldest first, the one in front ticked; one chosen comes to the front as
+ * Next window brings it. Its lines are written in the menu's tree after
+ * each event (update_menu): the AES shows them the next time the menu
+ * drops, so no call is made.
+ */
+static void *win_listed[MENU_WINDOWS + 1];   /* each line's window, as last written */
+
+static const char *window_title(void *app)
+{
+	static char t[WINSET_TITLE + 8];
+	const viewer *v = app;
+	const char *s;
+	size_t len;
+
+	if (app == LIB_WIN)
+		return "Hypertexts";              /* the library window's title */
+	s = v->view.page != NULL ? hyp_page_title(v->view.doc, v->view.page) : "EHypView";
+	while (*s == ' ')
+		s++;                               /* " database - page " */
+	len = strlen(s);
+	while (len > 0 && s[len - 1] == ' ')
+		len--;
+	if (len > sizeof(t) - 1)
+		len = sizeof(t) - 1;
+	memcpy(t, s, len);
+	t[len] = '\0';
+	return t;
+}
+
+static void window_menu(void)
+{
+	static MBAR_ITEM items[MENU_WINDOWS + 1];
+	static char text[MENU_WINDOWS][WINSET_TITLE];
 	const char *title[MENU_WINDOWS];
-	unsigned long when[MENU_WINDOWS];
-	int i, j, n = 0, front = -1;
+	int i, n, front;
 
 	if (!has_menu)
 		return;
-	for (i = 0; i < MAX_VIEWERS; i++)
-	{
-		viewer *v = &viewers[i];
-
-		if (!v->used || v->h <= 0)
-		{
-			v->opened = 0;
-			continue;
-		}
-		if (v->opened == 0)
-			v->opened = ++win_clock;
-		win_handle[n] = v->h;
-		when[n] = v->opened;
-		/* the page's title (two windows on one hypertext told apart) */
-		title[n++] = v->view.page != NULL ? hyp_page_title(v->view.doc, v->view.page) : "EHypView";
-	}
-	if (libwin_handle() > 0)
-	{
-		if (lib_opened == 0)
-			lib_opened = ++win_clock;
-		win_handle[n] = libwin_handle();
-		when[n] = lib_opened;
-		title[n++] = "Hypertexts";            /* the library window's title */
-	} else
-		lib_opened = 0;
-	/* oldest first (seven at most) */
-	for (i = 1; i < n; i++)
-		for (j = i; j > 0 && when[j - 1] > when[j]; j--)
-		{
-			unsigned long w = when[j];
-			short h = win_handle[j];
-			const char *t = title[j];
-
-			when[j] = when[j - 1], when[j - 1] = w;
-			win_handle[j] = win_handle[j - 1], win_handle[j - 1] = h;
-			title[j] = title[j - 1], title[j - 1] = t;
-		}
+	n = winset_menu(&wins, items, text, win_listed, MENU_WINDOWS, CMD_WIN0, window_title, &front, NULL);
+	if (win_listed[0] == NULL)
+		n = 0;                             /* "No window", greyed */
 	for (i = 0; i < n; i++)
-	{
-		const char *t = title[i];
-		size_t len;
-
-		while (*t == ' ')
-			t++;                           /* " database - page " */
-		len = strlen(t);
-		while (len > 0 && t[len - 1] == ' ')
-			len--;
-		if (len > MENU_WIN_LABEL + 3)
-			len = MENU_WIN_LABEL + 3;
-		memcpy(label[i], t, len);
-		label[i][len] = '\0';
-		title[i] = label[i];
-		if (win_handle[i] == top)
-			front = i;
-	}
-	for (; i < MENU_WINDOWS; i++)
-		win_handle[i] = 0;
+		title[i] = text[i];
 	menu_windows(&menu, title, n, front);
 }
 
 /* a line of the Window menu chosen: its window to the front */
 static void window_chosen(int line)
 {
-	short h = line >= 0 && line < MENU_WINDOWS ? win_handle[line] : 0;
-	char k[8];
+	void *app = line >= 0 && line < MENU_WINDOWS ? winset_listed(win_listed, line) : NULL;
+	short h;
 
-	if (h <= 0)
+	if (app == NULL)
 		return;
-	wind_set(h, WF_TOP, h, 0, 0, 0);
-	sprintf(k, "%d", line + 1);
-	if (h == libwin_handle())
-		log_event("window-menu", "library", k);
-	else
-	{
-		cur = viewer_of(h);
-		log_event("window-menu", "viewer", k);
-	}
+	h = app == LIB_WIN ? libwin_handle() : ((viewer *) app)->h;
+	if (h <= 0 || winset_find(&wins, h) != app)
+		return;
+	app_window_top(h);
+	came_to_front(app, "window-menu", line + 1);
 }
 
+/*
+ * ^W (the guidelines, 3.2; common's winset_next): the window of ours that
+ * has been longest behind the others to the front, so ^W again and again
+ * goes round them all; with one window open nothing.
+ */
 static void next_window(void)
 {
-	short h[MAX_VIEWERS + 1], top = top_window();
-	int i, n = 0, at = -1;
+	void *app = winset_next(&wins);
 
-	for (i = 0; i < MAX_VIEWERS; i++)
-		if (viewers[i].used && viewers[i].h > 0)
-			h[n++] = viewers[i].h;
-	if (libwin_handle() > 0)
-		h[n++] = libwin_handle();
-	if (n < 2)
-		return;
-	for (i = 0; i < n; i++)
-		if (h[i] == top)
-			at = i;
-	top = h[(at + 1) % n];             /* none of ours on top: the first */
-	wind_set(top, WF_TOP, top, 0, 0, 0);
-	if (top == libwin_handle())
-		log_event("next-window", "library", NULL);
-	else
-	{
-		char k[8];
-
-		cur = viewer_of(top);
-		sprintf(k, "%d", (int) (cur - viewers) + 1);
-		log_event("next-window", "viewer", k);
-	}
+	if (app != NULL)
+		came_to_front(app, "next-window", 0);
 }
 
 /* all viewer windows (Quit in the accessory) */
@@ -1596,7 +1590,7 @@ void viewer_top(void)
 {
 	restore();
 	if (cur->h > 0)
-		wind_set(cur->h, WF_TOP, cur->h, 0, 0, 0);
+		app_window_top(cur->h);
 }
 
 void viewer_show(const char *path, const char *node, unsigned short line)
@@ -2486,10 +2480,18 @@ static void command(int cmd)
 		libwin_open();
 		return;
 	case CMD_CLOSE:
-		if (libwin_handle() > 0 && (top_window() == libwin_handle() || viewer_windows() == 0))
-			libwin_close();
-		else
-			close_view();
+		{
+			void *front = winset_close_front(&wins, NULL);
+
+			if (front == LIB_WIN)
+				libwin_close();
+			else
+			{
+				if (front != NULL)
+					cur = front;
+				close_view();
+			}
+		}
 		return;
 	case CMD_NEXTWIN:
 		next_window();
@@ -2651,7 +2653,7 @@ static void update_menu(void)
 		menu_icheck(menu.tree, obj, (short) write_log);
 		log_ticked = (signed char) write_log;
 	}
-	window_menu(top);
+	window_menu();
 }
 
 static void log_font(void)
@@ -3522,7 +3524,7 @@ static void viewer_message(short *msg)
 		break;
 	case WM_TOPPED:
 		if (msg[3] == cur->h)
-			wind_set(cur->h, WF_TOP, cur->h, 0, 0, 0);
+			app_window_top(cur->h);
 		break;
 	case WM_BOTTOMED:
 		wind_set(msg[3], WF_BOTTOM, 0, 0, 0, 0);
@@ -3681,6 +3683,7 @@ static void viewer_message(short *msg)
 				if (x->h > 0)
 				{
 					av_window(x->h, 0);
+					winset_remove(&wins, x->h);
 					shut = 1;
 				}
 				x->h = -1;
@@ -5034,6 +5037,7 @@ int app_main(void)
 		for (i = 0; i < MAX_VIEWERS; i++)
 			viewers[i].h = -1;
 	}
+	winset_init(&wins);
 	viewers[0].used = 1;
 	viewers[0].ntabs = 1;
 	view_init(&cur->view, NULL);

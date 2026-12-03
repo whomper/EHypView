@@ -145,7 +145,7 @@ void menu_windows(ehv_menu *m, const char *const *title, int n, int front)
 	{
 		OBJECT *o = &m->tree[first + i];
 		char *t = (char *) o->ob_spec + 2;      /* "  Title      " */
-		const char *s = i < n ? title[i] : i == 0 ? "No windows" : "";
+		const char *s = i < n ? title[i] : i == 0 ? "No window" : "";
 		size_t len = strlen(s);
 
 		memset(t, ' ', MENU_WIN_LABEL);

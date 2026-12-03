@@ -159,14 +159,14 @@ static void test_tree(short cw, short ch, short sw, short sh)
 		menu_windows(&m, three, 3, 1);
 		CHECK(strncmp(text(&t[w0]), "   A - Main ", 12) == 0);
 		CHECK(strncmp(text(&t[w0 + 1]), "  Hypertexts ", 13) == 0);
-		CHECK(strstr(text(&t[w0 + 2]), "  A window title much longer th...") != NULL);
+		CHECK(strstr(text(&t[w0 + 2]), "  A window title much longer ...") != NULL);
 		CHECK(strlen(text(&t[w0 + 2])) == strlen(text(&t[w0])));    /* the width kept */
 		CHECK(!(t[w0].ob_state & CHECKED) && (t[w0 + 1].ob_state & CHECKED) && !(t[w0 + 2].ob_state & CHECKED));
 		for (i = 0; i < MENU_WINDOWS; i++)
 			CHECK(!(t[w0 + i].ob_flags & HIDETREE) == (i < 3));
 		CHECK(t[wdrop].ob_height == 3 * ch);
 		menu_windows(&m, three, 0, -1);
-		CHECK(strncmp(text(&t[w0]), "  No windows ", 13) == 0 && (t[w0].ob_state & DISABLED));
+		CHECK(strncmp(text(&t[w0]), "  No window ", 12) == 0 && (t[w0].ob_state & DISABLED));
 		CHECK(!(t[w0].ob_flags & HIDETREE) && (t[w0 + 1].ob_flags & HIDETREE) && t[wdrop].ob_height == ch);
 		menu_windows(&m, three, 1, -1);
 		CHECK(!(t[w0].ob_state & (DISABLED | CHECKED)) && t[wdrop].ob_height == ch);
