@@ -221,15 +221,18 @@ on two pages, as EMail's and ECal's Settings do. OK keeps the changes; Cancel, U
 
 ![The Settings dialog over the library: the Library page, with the library's layout and the folders to look in as well, the first one longer than its field shows](settings.png)
 
-- **General:** when the accessory looks through the library (`START=`): when first opened, at start,
-  after a minute or after 5 minutes, from a pop-up that opens over its button; EHypView's folder
-  (`FOLDER=`), where the index is kept. Dialogs and alerts are in 3D wherever the AES draws it (TOS 4,
-  MagiC, N.AES, XaAES, EmuTOS in colour), with no setting for it (guidelines 5.6, `common/ui/dialog.c`);
-  a `DIALOGS3D=` line left from 1.25 to 1.28 is ignored and left out when the file is next written.
+- **General:** when the accessory looks through the library (`START=`): Opened, At start, 1 minute
+  or 5 minutes, as radios. Dialogs and alerts are in 3D wherever the AES draws it (TOS 4, MagiC,
+  N.AES, XaAES, EmuTOS in colour), with no setting for it (guidelines 5.6, `common/ui/dialog.c`); a
+  `DIALOGS3D=` line left from 1.25 to 1.28 is ignored and left out when the file is next written.
 - **Library:** its layout, Outline or Two panes (`LIBRARY=`); up to three more folders to look for
   hypertexts in, with their subfolders (`PATHS=`). Each field holds a path of up to 128 characters,
   more than it shows (guidelines 5.4, `common/ui/field.c`). A folder that isn't there is asked about: **Keep**
   it (a drive put in later) or **Change** it. OK with new folders looks through the library again.
+
+Labels, choices and fields only: no headings over the pages, no explanations and no Advanced page
+(decided 3 Dec 2026; guidelines 3.1); what each does is in the guide's Settings chapter. Write a log
+(`LOG=`) is in the Options menu only, and EHypView's folder (`FOLDER=`) in the INF.
 
 The font is in **Options > Font...**, as in the other AERA programs, and the bookmarks in the Bookmarks menu.
 

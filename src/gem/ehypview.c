@@ -2517,13 +2517,13 @@ static void command(int cmd)
 	case CMD_FONT:
 		font_dialog();
 		return;
-	case CMD_LOG:                      /* Write a log: LOG=, the same setting as Settings' tick */
+	case CMD_LOG:                      /* Write a log: LOG=, in the Options menu only (decided 3 Dec 2026) */
 		settings_put("LOG", write_log ? "0" : "1", SETTINGS_LOG_NOTE);
 		log_event("log", write_log ? "on" : "off", NULL);
 		return;
 	case CMD_SETTINGS:
 		{
-			int changed = ehv_settings(settings_path, home_dir);
+			int changed = ehv_settings(settings_path);
 
 			font_again();              /* Settings may leave another text height on the VDI */
 
