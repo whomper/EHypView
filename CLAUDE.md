@@ -318,15 +318,21 @@ lifted for this release only, the AERA Orchestrator's go): the Desk entry `  E-H
 each rig runs (above); CI's host job with the m68k compiler. The gate: the six, the FireBee stand-in and
 ST-1's small_acc; the speed pairs against 2.12 with no row slower. Back in maintenance mode.
 
-**For the next release made anyway** (the AERA Orchestrator, 1 Dec 2026; AERA-Atari 03afdbe, common
-c92849c, guidelines 3.1, 3.2): the viewer and library windows (src/gem/menu.c, ehypview.c) onto common's
-ui/winset.c, the family's set of a program's windows (the front window, ^W round them all, ^U, a Window
-menu's entries), where it fits, with no behaviour change; gui-test covers it. And the Settings
-standard's second part (decided 2 Dec 2026; AERA-Atari 3e296d3, common b13dbef; no
-Secure page here): a row of air above Cancel and OK, and nothing of a page left behind when switching:
-`settings_run` given the rows the fullest page needs plus that row, `settings_crowded` 0 in the tests,
-and a rig switching General, Library, General compared with each page opened fresh. Neither is a release
-of its own.
+**2.14 (3 Dec 2026), the latest code released** (decided 3 Dec 2026: every application released with its
+latest code; maintenance lifted for this release only, the AERA Orchestrator's go):
+- the windows onto common's ui/winset.c (AERA-Atari 03afdbe, guidelines 3.1, 3.2): `wins` holds the
+  viewers and the library (`app_window_top`, `app_window_opened`, `app_window_gone`; a window with no
+  memory left for it closed again with an alert); ^W brings the window longest behind to the front, ^U
+  closes the front one; the Window menu lists them oldest first, titles cut at 30 characters, "No window"
+  when there is none, written again only when the front window, the set or a viewer's page changed
+  (winset_menu asks the AES for the front window; the ST's start stayed within a tick of 2.13's);
+- the Window menu holds the windows' commands (AERA-Atari ac28c16, guidelines 3.1, ui/MENUS.md 1.4, 1.5):
+  New window ^N, Close window ^U, Next window ^W, a line, the windows; File ends with Quit ^Q; the keys as
+  they were; the accessory's menu in the bar's order; Keys..., the guide and gui-test with it;
+- the Settings standard's second part (main since 2 Dec: the row of air, nothing left behind on a switch);
+- common to 1da4440.
+The gate: the checks, the core six, the speed pairs against 2.13 on Falcon-4:256 with NVDI, Falcon-4:16 and
+ST:mono with no row slower beyond a tick. Back in maintenance mode.
 
 ### UI backlog (the owner's UI decisions, 9 Nov 2026; AERA-Atari a261597, standards/ui)
 

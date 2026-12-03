@@ -15,13 +15,12 @@ static const MBAR_ITEM desk_items[] = {
 	{ NULL, NULL, CMD_NONE }
 };
 
+/* the windows' commands are in the Window menu (decided 3 Dec 2026;
+   guidelines 3.1): File keeps Quit, last under its line */
 static const MBAR_ITEM file_items[] = {
-	{ "New window", "^N", CMD_NEWWIN },
 	{ "Open hypertext...", "^O", CMD_OPEN },
 	{ "Library and search", "^L", CMD_LIBRARY },
 	{ "-", NULL, CMD_NONE },
-	{ "Close window", "^U", CMD_CLOSE },
-	{ "Next window", "^W", CMD_NEXTWIN },
 	{ "Quit", "^Q", CMD_QUIT },
 	{ NULL, NULL, CMD_NONE }
 };
@@ -80,10 +79,16 @@ static MBAR_ITEM bm_items[BM_FIXED + 1 + BM_MAX + 1] = {
 };
 static char bm_label[BM_MAX][BM_LABEL + 4];
 
-/* the Window menu: its lines written by menu_windows, the widest title
-   setting its width */
+/* the Window menu: the windows' commands, a line, then the windows'
+   lines written by menu_windows, the widest title setting its width */
+#define WIN_FIXED 4
 static char win_blank[MENU_WIN_LABEL + 1];
-static MBAR_ITEM win_items[MENU_WINDOWS + 1];
+static MBAR_ITEM win_items[WIN_FIXED + MENU_WINDOWS + 1] = {
+	{ "New window", "^N", CMD_NEWWIN },
+	{ "Close window", "^U", CMD_CLOSE },
+	{ "Next window", "^W", CMD_NEXTWIN },
+	{ "-", NULL, CMD_NONE }
+};
 
 /* the guidelines' order (3.1): the Desk menu (under the program's name,
    as ECal's), File, Edit, View, the app's, Options, Help */
@@ -126,11 +131,11 @@ int menu_build(ehv_menu *m, const ehv_bookmarks *bm, short cw, short ch, short s
 	memset(win_blank, ' ', MENU_WIN_LABEL);
 	for (i = 0; i < MENU_WINDOWS; i++)
 	{
-		win_items[i].text = win_blank;
-		win_items[i].key = NULL;
-		win_items[i].cmd = CMD_WIN0 + (int) i;
+		win_items[WIN_FIXED + i].text = win_blank;
+		win_items[WIN_FIXED + i].key = NULL;
+		win_items[WIN_FIXED + i].cmd = CMD_WIN0 + (int) i;
 	}
-	win_items[MENU_WINDOWS].text = NULL;
+	win_items[WIN_FIXED + MENU_WINDOWS].text = NULL;
 	return mbar_build(m, titles, cw, ch, screen_w, screen_h);
 }
 
@@ -145,7 +150,7 @@ void menu_windows(ehv_menu *m, const char *const *title, int n, int front)
 	{
 		OBJECT *o = &m->tree[first + i];
 		char *t = (char *) o->ob_spec + 2;      /* "  Title      " */
-		const char *s = i < n ? title[i] : i == 0 ? "No windows" : "";
+		const char *s = i < n ? title[i] : i == 0 ? "No window" : "";
 		size_t len = strlen(s);
 
 		memset(t, ' ', MENU_WIN_LABEL);
@@ -163,7 +168,7 @@ void menu_windows(ehv_menu *m, const char *const *title, int n, int front)
 		if (i == MENU_WINDOWS - 1)
 			drop = o->ob_next;              /* the last line's next: its drop-down */
 	}
-	m->tree[drop].ob_height = (short) ((n > 0 ? n : 1) * m->tree[first].ob_height);
+	m->tree[drop].ob_height = (short) ((WIN_FIXED + (n > 0 ? n : 1)) * m->tree[first].ob_height);
 }
 
 void menu_free(ehv_menu *m)

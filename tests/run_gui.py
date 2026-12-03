@@ -617,6 +617,7 @@ def copy_dir(name, inf, settings=None, start=None):
 DESK, FILE, EDIT, VIEW, NAV, BOOK = (56, 9), (120, 9), (168, 9), (216, 9), (280, 9), (364, 9)
 # the Window menu (decided 14 Nov 2026) after Bookmarks: Options and Help 64 pixels on
 WINDOWMENU, OPTIONS, HELPMENU = (440, 9), (508, 9), (568, 9)
+WIN_LIST = 4                    # the Window menu's first window, under its commands and line
 
 # the Settings dialog, centred on the screen: its pages on the left, the
 # START= popup on General; on Library the layout's popup and its second
@@ -726,15 +727,19 @@ MOUSE_STEPS = [
     ([("click", rx(600), vy(111))], ["menu about", "dialog about *"]),
     ([("click", 320, 300)], []),                            # a click closes it
     ([tb(TB_LIBRARY)], ["toolbar library", "library 4"]),
-    # the Window menu: the windows oldest first (the viewer, the library,
-    # then a new viewer), each chosen comes to the front
-    ([item(WINDOWMENU, 0)], ["menu window", "window-menu viewer 1"]),
-    ([("ctrl", N)], ["window new 2"]),
-    ([item(WINDOWMENU, 2)], ["menu window", "window-menu viewer 3"]),
-    ([item(WINDOWMENU, 0)], ["menu window", "window-menu viewer 1"]),
-    ([item(WINDOWMENU, 2)], ["menu window", "window-menu viewer 3"]),
-    ([("ctrl", U)], ["closed viewer"]),
-    ([item(WINDOWMENU, 1)], ["menu window", "window-menu library 2"]),
+    # the Window menu: New window, Close window, Next window, a line
+    # (decided 3 Dec 2026), then the windows oldest first (the viewer, the
+    # library, then a new viewer), each chosen comes to the front
+    ([item(WINDOWMENU, WIN_LIST)], ["menu window", "window-menu viewer 1"]),
+    ([item(WINDOWMENU, 0)], ["menu new-window", "window new 2"]),
+    ([item(WINDOWMENU, WIN_LIST + 2)], ["menu window", "window-menu viewer 3"]),
+    ([item(WINDOWMENU, WIN_LIST)], ["menu window", "window-menu viewer 1"]),
+    ([item(WINDOWMENU, WIN_LIST + 2)], ["menu window", "window-menu viewer 3"]),
+    ([item(WINDOWMENU, 1)], ["menu close", "closed viewer"]),
+    ([item(WINDOWMENU, WIN_LIST + 1)], ["menu window", "window-menu library 2"]),
+    # Next window: the one longest behind (the viewer), then the library
+    ([item(WINDOWMENU, 2)], ["menu next-window", "next-window viewer 1"]),
+    ([item(WINDOWMENU, 2)], ["menu next-window", "next-window library"]),
     ([("wait", 1)], []),                                    # (a picture of it)
     ([("type", "sec")], ['search "sec" *']),
     ([BACKSPACE] * 3, ['search "" 4']),
@@ -812,12 +817,12 @@ MOUSE_STEPS = [
     ([item(EDIT, 1)], ["menu copy", "copy page *"]),       # the page to the clipboard
     ([item(NAV, 8)], ["menu help", "page %s Help" % BASIC]),
     ([item(NAV, 0)], ["menu back", "page %s Main" % BASIC]),
-    ([item(FILE, 2)], ["menu library", "library 4"]),
+    ([item(FILE, 1)], ["menu library", "library 4"]),
     # a "quit" link with two windows open closes just its own
     ([("ctrl", N)], ["window new 2", "page %s Main" % BASIC]),
     ([HELP], ["page %s Help" % BASIC]),
     ([TAB, RETURN], ["select *", "closed viewer"]),
-    ([item(FILE, 6)], ["menu quit", "quit", "quit-step out of the AES"]),
+    ([item(FILE, 3)], ["menu quit", "quit", "quit-step out of the AES"]),
 ]
 
 

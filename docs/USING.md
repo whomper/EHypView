@@ -63,7 +63,8 @@ EHypView looks into every folder of its library, with their subfolders, when it 
 Click a link, or move to it with Tab and press Return. Links lead into any hypertext in the index, and
 when one leads nowhere, the window's info line says so and suggests the closest names. The program's
 menus are **EHypView** (where other programs have Desk), **File**, **Edit**, **View**, **Navigate**,
-**Bookmarks**, **Options** and **Help**; most items have a key, shown beside them, and items you
+**Bookmarks**, **Window** (New window, Close window, Next window and the windows open), **Options**
+and **Help**; most items have a key, shown beside them, and items you
 can't use right now are greyed out. The right mouse button, or Insert, opens a
 menu with **Back** and **Forward** first (and, on a link, **Link in new window** and **Link in new
 tab**), then the pages,
@@ -119,7 +120,7 @@ aren't kept when the window closes.
 | ^O | open a hypertext |
 | ^C | copy the page, as text, to the clipboard |
 | ^U / ^Q | close the top window / quit |
-| ^W | the next window on top, in turn |
+| ^W | the window longest behind the others on top |
 | ^+ / ^- (on the keypad, or ^= and ^-) | larger / smaller text |
 | ^, | settings |
 

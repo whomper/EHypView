@@ -17,7 +17,7 @@
 /* the Window menu's lines: the viewers and the library (Erez, 14 Nov
    2026; EWeb 1.11's) */
 #define MENU_WINDOWS 7
-#define MENU_WIN_LABEL 32          /* a title shown in it is cut to this */
+#define MENU_WIN_LABEL 30          /* a title shown in it: winset.c's WINSET_TITLE - 1 */
 
 /* commands */
 enum {

@@ -1644,7 +1644,7 @@ void libwin_open(void)
 	if (lib_h > 0)
 	{
 		restore();
-		wind_set(lib_h, WF_TOP, lib_h, 0, 0, 0);
+		app_window_top(lib_h);
 	} else
 	{
 		lib_h = wind_create(icon_kind(LKIND), desk_x, desk_y, desk_w, desk_h);
@@ -1680,6 +1680,7 @@ void libwin_open(void)
 		slider_shown[0] = slider_shown[1] = -1;
 		update_info();
 		wind_open(lib_h, x, y, w, h);
+		app_window_opened(lib_h);
 		if (is_acc)                    /* the desktop drops files on it */
 			av_window(lib_h, 1);
 		apply_layout();
@@ -1748,6 +1749,7 @@ void libwin_close(void)
 		note_place();
 		if (is_acc)
 			av_window(lib_h, 0);
+		app_window_gone(lib_h);
 		wind_close(lib_h);
 		wind_delete(lib_h);
 		log_event("closed", "library", NULL);
@@ -1761,7 +1763,10 @@ void libwin_forget(void)
 {
 	/* AC_CLOSE: the AES has taken the window already */
 	if (lib_h > 0)
+	{
 		av_window(lib_h, 0);
+		app_window_gone(lib_h);
+	}
 	lib_h = -1;
 	lib_icon = 0;
 }
@@ -2684,7 +2689,7 @@ int libwin_message(short *msg)
 		redraw(msg[4], msg[5], msg[6], msg[7]);
 		break;
 	case WM_TOPPED:
-		wind_set(lib_h, WF_TOP, lib_h, 0, 0, 0);
+		app_window_top(lib_h);
 		break;
 	case WM_BOTTOMED:                      /* behind the others, as the viewers (W13) */
 		wind_set(lib_h, WF_BOTTOM, 0, 0, 0, 0);
