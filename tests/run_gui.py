@@ -1459,7 +1459,8 @@ def panebar():
 # slider moves one page, one on its down arrow one line, one held 20 ms
 # on the track one page more, each with one WM_ARROWED ("arrowed WHAT TOP");
 # then the down arrow held 1.5 s moves several lines (common 904eaaf: the
-# repeats of a held arrow kept on TOS's and EmuTOS's own AES, gem_emu.c)
+# repeats of a held arrow kept on TOS's and EmuTOS's own AES, gem_emu.c),
+# and six separate clicks of 40 ms on it each move one line
 ARROW_MACHINES = ["Falcon-4:16", "ST:mono"]
 BIG = r"C:\FIXT\BIG.HYP"
 
@@ -1549,6 +1550,16 @@ def arrow_held(rig):
     tops = [int(ev.split()[2]) for ev in rig.events() if ev.startswith("arrowed ")][3:]
     ok = len(tops) >= 3 and all(b == a + 1 for a, b in zip(tops, tops[1:]))
     print("%s  the arrow held 1.5 s: %d lines %s" % ("ok  " if ok else "FAIL", len(tops), tops))
+    evs = rig.events()
+    rig.seen.extend(evs[len(rig.seen):])        # (its lines counted: the clicks after start afresh)
+    return ok
+
+
+def arrow_clicks(rig):
+    """the six short clicks after the held arrow: one line each"""
+    tops = [int(ev.split()[2]) for ev in rig.events() if ev.startswith("arrowed ")][-6:]
+    ok = len(tops) == 6 and all(b == a + 1 for a, b in zip(tops, tops[1:]))
+    print("%s  six short clicks on the down arrow: %s (a line each)" % ("ok  " if ok else "FAIL", tops))
     return ok
 
 
@@ -1565,6 +1576,14 @@ def arrow_steps(machine):
         (arrow_click("down", 1500, skew), ["arrowed dnline *"]),
         ([("wait", 1)], []),
         (arrow_held, []),
+    ] + [
+        # separate short clicks on the same arrow: each one line (common: a
+        # click lost on TOS 1.04 in a program with a timer, 5 Dec 2026)
+        step for _ in range(6) for step in (
+            ([("wait", 0.6)], []),
+            (arrow_click("down", 40, skew), ["arrowed dnline *", "!arrowed *"]))
+    ] + [
+        (arrow_clicks, []),
         ([("ctrl", Q)], ["quit"]),
     ]
 
