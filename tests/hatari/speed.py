@@ -119,6 +119,13 @@ ACCEPTED = {
     # first common sync 455, the 1 MB rule 445, 2.12 455-460); the search
     # letter on ST:mono, 52.5, is the 55 above
     ("IMAGES.HYP (16-colour picture): page drawn at the start (longest stretch)", "ST:med"): 460,
+    # 2.15 (the hub, 5 Dec 2026: the same work, not a slower row): the IMAGES start on
+    # Falcon-4:256+nvdi, 230 in 2.14 and 240 in 2.15 (within its 300), is data placement.
+    # gem_emu.o's 516 bytes after the code moved data, BSS and the heap; the code stayed
+    # at its addresses. gemprof on the stretch (layout_work's 122nd call to the next
+    # event call): EHypView 120.0 -> 122.3 ms (layout_work +1.58, nibbles +0.70), TOS
+    # 3.9 -> 4.0, NVDI 81.7 -> 81.8, and the instructions the same (layout_work 564,304,
+    # row_keys 36,024, nibbles 33,280 in both; 644,689 and 644,750 in all)
 }
 
 results = {}                    # (action, limit) -> {machine: ms}
