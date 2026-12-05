@@ -1556,30 +1556,17 @@ def arrow_steps(machine):
     ]
 
 
-# EmuTOS's known fault (AERA-Atari 03da703, common 5e2b9b4): EmuTOS 1.4's
-# AES repeats WM_ARROWED from the moment the button is down, so a click
-# steps more than once there. Common's fix for it waits for a form that
-# leaves gem.o's code as it was; until then the case runs on EmuTOS too
-# and says what it found, but only a real TOS's run fails the test
-EMUTOS_ARROWS = "EmuTOS's known fault: its AES repeats WM_ARROWED while the button is down (common's fix to come)"
-
-
 def arrowed():
     ok = True
     for machine in ARROW_MACHINES:
         name = "arrowed-" + machine.split(":")[0].lower()
         d = copy_dir(name, "PATHS=C:\\FIXT\n", start=BIG)
-        m = machines.Machine(machine, d)
-        print("      %s on %s" % (name, m.describe()))
+        print("      %s on %s" % (name, machine and machines.Machine(machine, d).describe()))
         xvfb = start_xvfb()
         try:
-            passed = run_scenario(name, d, arrow_steps(machine), auto=LAUNCH, windowed=True, machine=machine)
+            ok = run_scenario(name, d, arrow_steps(machine), auto=LAUNCH, windowed=True, machine=machine) and ok
         finally:
             xvfb.terminate()
-        if not passed and not m.real:
-            print("KNOWN %s: %s" % (name, EMUTOS_ARROWS))
-            passed = True
-        ok = passed and ok
     return ok
 
 

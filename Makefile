@@ -313,7 +313,7 @@ $(ATARI)/version.o: $(ATARI)/version.c
 # 175 ms; pinned, 160). Not hotcode.h's sort: profpad pads by object.
 HOT_OBJ  = $(ATARI)/gem.o $(ATARI)/text.o $(ATARI)/pagedraw.o $(ATARI)/colour.o
 APP_OBJ  = $(wordlist 1,2,$(RT_OBJ)) $(HOT_OBJ) $(filter-out $(ATARI)/gem.o,$(wordlist 3,99,$(RT_OBJ))) \
-           $(XCORE_OBJ) $(GEM_OBJ) $(ATARI)/cpucheck.o $(ATARI)/version.o
+           $(XCORE_OBJ) $(GEM_OBJ) $(ATARI)/cpucheck.o $(ATARI)/version.o $(ATARI)/gem_emu.o
 $(ATARI)/ehypview.elf: $(APP_OBJ) common/atari/link.ld
 	$(XCC) $(XLDFLAGS) -Wl,-Map,$@.map -o $@ $(APP_OBJ) -lgcc
 
