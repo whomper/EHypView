@@ -1457,7 +1457,9 @@ def panebar():
 # whose window must fit the screen (wind_x8 had moved it 7 pixels past
 # the right edge); a click held 120 ms on the viewer's track below the
 # slider moves one page, one on its down arrow one line, one held 20 ms
-# on the track one page more, each with one WM_ARROWED ("arrowed WHAT TOP")
+# on the track one page more, each with one WM_ARROWED ("arrowed WHAT TOP");
+# then the down arrow held 1.5 s moves several lines (common 904eaaf: the
+# repeats of a held arrow kept on TOS's and EmuTOS's own AES, gem_emu.c)
 ARROW_MACHINES = ["Falcon-4:16", "ST:mono"]
 BIG = r"C:\FIXT\BIG.HYP"
 
@@ -1542,6 +1544,14 @@ def arrow_tops(rig):
     return ok
 
 
+def arrow_held(rig):
+    """the down arrow held 1.5 s: several lines, each one line on"""
+    tops = [int(ev.split()[2]) for ev in rig.events() if ev.startswith("arrowed ")][3:]
+    ok = len(tops) >= 3 and all(b == a + 1 for a, b in zip(tops, tops[1:]))
+    print("%s  the arrow held 1.5 s: %d lines %s" % ("ok  " if ok else "FAIL", len(tops), tops))
+    return ok
+
+
 def arrow_steps(machine):
     skew = ST_SKEW if machine.startswith("ST") else 0
     return [
@@ -1552,6 +1562,9 @@ def arrow_steps(machine):
         (arrow_click("down", 120, skew), ["arrowed dnline *", "!arrowed *"]),
         (arrow_click("track", 20, skew), ["arrowed dnpage *", "!arrowed *"]),
         (arrow_tops, []),
+        (arrow_click("down", 1500, skew), ["arrowed dnline *"]),
+        ([("wait", 1)], []),
+        (arrow_held, []),
         ([("ctrl", Q)], ["quit"]),
     ]
 
