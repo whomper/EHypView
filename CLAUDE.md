@@ -334,6 +334,19 @@ latest code; maintenance lifted for this release only, the AERA Orchestrator's g
 The gate: the checks, the core six, the speed pairs against 2.13 on Falcon-4:256 with NVDI, Falcon-4:16 and
 ST:mono with no row slower beyond a tick. Back in maintenance mode.
 
+**2.15 (5 Dec 2026), the arrows on a fast Falcon and EmuTOS** (decided 5 Dec 2026: every application
+released; maintenance lifted for this release only, the AERA Orchestrator's go):
+- common to a2ec483 (AERA-Atari 2f67f17) with ui's gem_emu.c: EmuTOS's AES repeats WM_ARROWED for one
+  click; the first of a press is given, then none for 250 ms, then one every 60 ms at most. `gem_emu.o` is
+  linked last, after cpucheck.o and version.o, so no code before it moves;
+- the arrowed case (tests/run_gui.py) without its KNOWN marking: three clicks, the arrow held 1.5 s
+  (several lines, each one on), six short clicks 0.6 s apart (one line each), on TOS 4.04, TOS 1.04 and
+  EmuTOS, Falcon-4:16 and ST:mono.
+The gate: the checks, the core six, the speed pairs against 2.14 (three per machine) with no row slower
+beyond a tick; the IMAGES start on Falcon-4:256 with NVDI, 230 -> 240, cleared by the AERA Orchestrator as
+data placement with the same instructions (gemprof; tests/hatari/speed.py's note). The speed rig has no
+held-arrow row: the arrowed case holds them. Back in maintenance mode.
+
 ### UI backlog (the owner's UI decisions, 9 Nov 2026; AERA-Atari a261597, standards/ui)
 
 All done (2.0, 2.1 and 2.11; checked against the code 26 Nov 2026): the list stays as the record of where

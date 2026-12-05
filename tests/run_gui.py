@@ -1457,7 +1457,10 @@ def panebar():
 # whose window must fit the screen (wind_x8 had moved it 7 pixels past
 # the right edge); a click held 120 ms on the viewer's track below the
 # slider moves one page, one on its down arrow one line, one held 20 ms
-# on the track one page more, each with one WM_ARROWED ("arrowed WHAT TOP")
+# on the track one page more, each with one WM_ARROWED ("arrowed WHAT TOP");
+# then the down arrow held 1.5 s moves several lines (common 904eaaf: the
+# repeats of a held arrow kept on TOS's and EmuTOS's own AES, gem_emu.c),
+# and six separate clicks of 40 ms on it each move one line
 ARROW_MACHINES = ["Falcon-4:16", "ST:mono"]
 BIG = r"C:\FIXT\BIG.HYP"
 
@@ -1542,6 +1545,24 @@ def arrow_tops(rig):
     return ok
 
 
+def arrow_held(rig):
+    """the down arrow held 1.5 s: several lines, each one line on"""
+    tops = [int(ev.split()[2]) for ev in rig.events() if ev.startswith("arrowed ")][3:]
+    ok = len(tops) >= 3 and all(b == a + 1 for a, b in zip(tops, tops[1:]))
+    print("%s  the arrow held 1.5 s: %d lines %s" % ("ok  " if ok else "FAIL", len(tops), tops))
+    evs = rig.events()
+    rig.seen.extend(evs[len(rig.seen):])        # (its lines counted: the clicks after start afresh)
+    return ok
+
+
+def arrow_clicks(rig):
+    """the six short clicks after the held arrow: one line each"""
+    tops = [int(ev.split()[2]) for ev in rig.events() if ev.startswith("arrowed ")][-6:]
+    ok = len(tops) == 6 and all(b == a + 1 for a, b in zip(tops, tops[1:]))
+    print("%s  six short clicks on the down arrow: %s (a line each)" % ("ok  " if ok else "FAIL", tops))
+    return ok
+
+
 def arrow_steps(machine):
     skew = ST_SKEW if machine.startswith("ST") else 0
     return [
@@ -1552,16 +1573,19 @@ def arrow_steps(machine):
         (arrow_click("down", 120, skew), ["arrowed dnline *", "!arrowed *"]),
         (arrow_click("track", 20, skew), ["arrowed dnpage *", "!arrowed *"]),
         (arrow_tops, []),
+        (arrow_click("down", 1500, skew), ["arrowed dnline *"]),
+        ([("wait", 1)], []),
+        (arrow_held, []),
+    ] + [
+        # separate short clicks on the same arrow: each one line (common: a
+        # click lost on TOS 1.04 in a program with a timer, 5 Dec 2026)
+        step for _ in range(6) for step in (
+            ([("wait", 0.6)], []),
+            (arrow_click("down", 40, skew), ["arrowed dnline *", "!arrowed *"]))
+    ] + [
+        (arrow_clicks, []),
         ([("ctrl", Q)], ["quit"]),
     ]
-
-
-# EmuTOS's known fault (AERA-Atari 03da703, common 5e2b9b4): EmuTOS 1.4's
-# AES repeats WM_ARROWED from the moment the button is down, so a click
-# steps more than once there. Common's fix for it waits for a form that
-# leaves gem.o's code as it was; until then the case runs on EmuTOS too
-# and says what it found, but only a real TOS's run fails the test
-EMUTOS_ARROWS = "EmuTOS's known fault: its AES repeats WM_ARROWED while the button is down (common's fix to come)"
 
 
 def arrowed():
@@ -1569,17 +1593,12 @@ def arrowed():
     for machine in ARROW_MACHINES:
         name = "arrowed-" + machine.split(":")[0].lower()
         d = copy_dir(name, "PATHS=C:\\FIXT\n", start=BIG)
-        m = machines.Machine(machine, d)
-        print("      %s on %s" % (name, m.describe()))
+        print("      %s on %s" % (name, machine and machines.Machine(machine, d).describe()))
         xvfb = start_xvfb()
         try:
-            passed = run_scenario(name, d, arrow_steps(machine), auto=LAUNCH, windowed=True, machine=machine)
+            ok = run_scenario(name, d, arrow_steps(machine), auto=LAUNCH, windowed=True, machine=machine) and ok
         finally:
             xvfb.terminate()
-        if not passed and not m.real:
-            print("KNOWN %s: %s" % (name, EMUTOS_ARROWS))
-            passed = True
-        ok = passed and ok
     return ok
 
 
