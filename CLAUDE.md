@@ -60,7 +60,7 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
      TT staying row 4's under TOS 3.06) is common's `tests/aranym/run.py`: ARAnyM's 68040, EmuTOS 1.4 (the
      real-TOS rule's one exception), FreeMiNT 1.17.0 + XaAES, fVDI at 800x600, a graphics card's screen (a
      CT60's Radeon, the FireBee, a Vampire); EHypView draws in true colour, so 32, 24 and 16 bits, the
-     library shown and quit, no CRASH.LOG, no bus or address error (`apt install aranym`);
+     library shown, a bold subject heading drawn (its pixels in the shot), quit, no CRASH.LOG, no bus or address error (`apt install aranym`);
      `common/tests/xaaes` stays for the `mint` and `files` rows. The other rows
      run when the change touches what they test, the report naming the trigger (`make gate-test
      ROWS="core st ..."`): `st` (ST:med, ST-1, STE, small_acc.py) when drawing on a 68000, memory or the

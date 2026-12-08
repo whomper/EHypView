@@ -26,7 +26,8 @@ table's row numbers.
   1.17.0 + XaAES, fVDI: a graphics card's screen, a CT60's Radeon, the
   FireBee, a Vampire) at 800 x 600 in 32 bits, and, as EHypView draws
   pictures and text in true colour (src/gem/colour.c), in 24 and 16: the
-  library shown, quit; no CRASH.LOG, no bus or address error. EmuTOS is
+  library shown, a subject heading's bold black name drawn (its pixels in
+  the shot), quit; no CRASH.LOG, no bus or address error. EmuTOS is
   the real-TOS rule's one exception here. The TT is row 4's, under TOS 3.06.
 - 5 (mint, files), 6: common/tests/xaaes (FreeMiNT 1.17 and XaAES on
   EmuTOS, NVDI) on its Falcon and its 68060 (a CT60's stand-in), and once
@@ -167,6 +168,28 @@ def xaaes():
          "ct60 (above); the FireBee stand-in's 68060 (row 7) has the standard build refuse", "files") if wanted("6", "files") else None
 
 
+def bold_heading(png):
+    """the dark pixels of the library's first subject heading, its name in
+    bold black on white (found by its rule, a thin grey line out to the
+    right). common text.c's fast bold ORed the text onto itself, which on a
+    screen deeper than 8 planes made black white: the headings, the titles
+    and the Search label gone (8 Dec 2026, common adf3a81e)"""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    im = Image.open(png).convert("RGB")
+    w, h = im.size
+    px = im.load()
+    grey = lambda c: abs(c[0] - c[1]) < 12 and abs(c[1] - c[2]) < 12 and 40 < c[0] < 225
+    white = lambda y: all(min(px[x, y]) > 230 for x in range(w - 200, w - 60, 8))
+    for y in range(40, h - 20):
+        if all(grey(px[x, y]) for x in range(w - 200, w - 60, 4)) and white(y - 3) and white(y + 3):
+            start = next(x for x in range(w - 200, 0, -1) if not grey(px[x, y]))
+            return sum(1 for x in range(40, start) for yy in range(y - 8, y + 6) if sum(px[x, yy]) < 150)
+    return 0
+
+
 def aranym():
     """row 5: a graphics card's screen (ARAnyM, fVDI), 32, 24 and 16 bits"""
     if not wanted("5", "core"):
@@ -197,10 +220,13 @@ def aranym():
         r = subprocess.run(args, capture_output=True, text=True)
         out = os.path.join(work, "out")
         ok = r.returncode == 0 and not crash_log(out)
+        shot = os.path.join(work, "shots", "0001.png")
+        dark = bold_heading(shot) if os.path.exists(shot) else 0
+        ok = ok and dark is not None and dark >= 30
         with open(work + ".out", "w") as f:
             f.write(r.stdout + r.stderr)
-        what = ("ARAnyM (68040), EmuTOS 1.4, FreeMiNT 1.17.0 + XaAES, fVDI at 800x600x%d: the library, quit"
-                % depth)
+        what = ("ARAnyM (68040), EmuTOS 1.4, FreeMiNT 1.17.0 + XaAES, fVDI at 800x600x%d: the library, a "
+                "bold heading drawn (%s dark pixels), quit" % (depth, "no PIL:" if dark is None else dark))
         note("5", ok, what + ("" if ok else " (see %s.out, %s/aranym.log)" % (work, work)), "core")
 
 
