@@ -54,8 +54,14 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   1. this repo's checks (below);
   2. the rigs on the gate's core six (decided 30 Nov 2026; AERA-Atari cf6a516), on real TOS images and NVDI
      (EmuTOS is no evidence), each named by describe(): Falcon-4:256 with NVDI, Falcon-4:16, ST:mono (TOS
-     1.04), TT:ttmed, XaAES on its TT, the accessory's first and second boot, with one boot with NatFeats
-     off; the checks, then `make gate-test` (tests/gate.py: the core boots they don't make). The other rows
+     1.04), TT:ttmed, MiNT + XaAES on a 32-bit screen, the accessory's first and second boot, with one boot
+     with NatFeats off; the checks, then `make gate-test` (tests/gate.py: the core boots they don't make).
+     Row 5 (decided 8 Dec 2026; AERA-Atari 5ee1613b, common 0ab8f97a; in place of XaAES on Hatari's TT, the
+     TT staying row 4's under TOS 3.06) is common's `tests/aranym/run.py`: ARAnyM's 68040, EmuTOS 1.4 (the
+     real-TOS rule's one exception), FreeMiNT 1.17.0 + XaAES, fVDI at 800x600, a graphics card's screen (a
+     CT60's Radeon, the FireBee, a Vampire); EHypView draws in true colour, so 32, 24 and 16 bits, the
+     library shown and quit, no CRASH.LOG, no bus or address error (`apt install aranym`);
+     `common/tests/xaaes` stays for the `mint` and `files` rows. The other rows
      run when the change touches what they test, the report naming the trigger (`make gate-test
      ROWS="core st ..."`): `st` (ST:med, ST-1, STE, small_acc.py) when drawing on a 68000, memory or the
      start changes; `colour` (Falcon:65536, TT:mono; colour-test's TT low) when drawing, colours or the
