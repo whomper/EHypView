@@ -27,7 +27,7 @@ table's row numbers.
   FireBee, a Vampire) at 800 x 600 in 32 bits, and, as EHypView draws
   pictures and text in true colour (src/gem/colour.c), in 24 and 16: the
   library shown, a subject heading's bold black name drawn (its pixels in
-  the shot), quit; no CRASH.LOG, no bus or address error. EmuTOS is
+  the shot), the About box opened from the menu with its name drawn, quit; no CRASH.LOG, no bus or address error. EmuTOS is
   the real-TOS rule's one exception here. The TT is row 4's, under TOS 3.06.
 - 5 (mint, files), 6: common/tests/xaaes (FreeMiNT 1.17 and XaAES on
   EmuTOS, NVDI) on its Falcon and its 68060 (a CT60's stand-in), and once
@@ -190,6 +190,33 @@ def bold_heading(png):
     return 0
 
 
+def about_name(png):
+    """the dark pixels of the About box's name, under the lifebuoy (found by
+    its red): common aboutbox.c's own bold, an OR too, wiped the name,
+    "Created by" and OK past 8 planes (common 817007f9). Its underline, one
+    long line, is left out"""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    im = Image.open(png).convert("RGB")
+    px = im.load()
+    w, h = im.size
+    red = [(x, y) for y in range(h) for x in range(w)
+           if px[x, y][0] > 180 and px[x, y][1] < 80 and px[x, y][2] < 80]
+    if not red:
+        return 0
+    cx = sorted(x for x, _ in red)[len(red) // 2]           # most of the red is the lifebuoy
+    cy = sorted(y for _, y in red)[len(red) // 2]
+    yb = max(y for x, y in red if abs(x - cx) < 40 and abs(y - cy) < 40)
+    rows = {}
+    for y in range(yb + 4, min(h, yb + 26)):
+        for x in range(max(0, cx - 70), min(w, cx + 70)):
+            if sum(px[x, y]) < 150:
+                rows[y] = rows.get(y, 0) + 1
+    return sum(n for n in rows.values() if n < 40)
+
+
 def aranym():
     """row 5: a graphics card's screen (ARAnyM, fVDI), 32, 24 and 16 bits"""
     if not wanted("5", "core"):
@@ -202,7 +229,9 @@ def aranym():
     if not shutil.which("aranym"):
         note("5", False, "MiNT + XaAES on a 32-bit screen: needs aranym (apt install aranym)", "core")
         return
-    steps = "until EHV menu shown;until EHV library;wait 3;shot;ctrl q;until EHV quit;wait 6"
+    # the library shot, then the About box from the menu (its title, then the item) shot and closed
+    steps = ("until EHV menu shown;until EHV library;wait 3;shot;click 40 8;wait 1;click 60 27;wait 3;shot;"
+             "key Return;wait 2;ctrl q;until EHV quit;wait 6")
     for depth in (32, 24, 16):
         name = "gate-aranym-%d" % depth
         work = os.path.join(OUT, name)
@@ -222,11 +251,14 @@ def aranym():
         ok = r.returncode == 0 and not crash_log(out)
         shot = os.path.join(work, "shots", "0001.png")
         dark = bold_heading(shot) if os.path.exists(shot) else 0
-        ok = ok and dark is not None and dark >= 30
+        shot = os.path.join(work, "shots", "0002.png")
+        name = about_name(shot) if os.path.exists(shot) else 0
+        ok = ok and dark is not None and dark >= 30 and name >= 20
         with open(work + ".out", "w") as f:
             f.write(r.stdout + r.stderr)
         what = ("ARAnyM (68040), EmuTOS 1.4, FreeMiNT 1.17.0 + XaAES, fVDI at 800x600x%d: the library, a "
-                "bold heading drawn (%s dark pixels), quit" % (depth, "no PIL:" if dark is None else dark))
+                "bold heading drawn (%s dark pixels), the About box's name (%s), quit"
+                % (depth, "no PIL:" if dark is None else dark, name))
         note("5", ok, what + ("" if ok else " (see %s.out, %s/aranym.log)" % (work, work)), "core")
 
 
