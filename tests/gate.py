@@ -9,8 +9,8 @@ named by machines.py's describe().
 
 Which boots (decided 30 Nov 2026: the gate's core six, AERA-Atari cf6a516):
 with no WHAT, `core`: Falcon-4:256 with NVDI, Falcon-4:16, TT:ttmed, ST:mono
-(TOS 1.04), XaAES on its TT, the accessory's first and second boot, and the
-boot with NatFeats off. The others run when the change touches what they
+(TOS 1.04), MiNT + XaAES on a 32-bit screen (ARAnyM, decided 8 Dec 2026), the
+accessory's first and second boot, and the boot with NatFeats off. The others run when the change touches what they
 test, named by their trigger: `st` (ST:med, ST-1, STE, small_acc.py: drawing
 on a 68000, memory or the start), `colour` (Falcon:65536, TT:mono: drawing,
 colours, the palette), `fb` (the FireBee stand-in: the ColdFire build),
@@ -21,10 +21,17 @@ table's row numbers.
 - 1-4, 8, 9: the program on the machine with a page given on its command
   line, the index built, Settings opened and cancelled, the library opened
   and closed, quit: by keys, so it holds on any screen; no CRASH.LOG.
-- 5, 6: common/tests/xaaes (FreeMiNT 1.17 and XaAES on EmuTOS, Erez's NVDI)
-  on its Falcon, its TT and its 68060 (a CT60's stand-in), and once with
-  the guides on a case-sensitive ext2 drive (6.6): the library, Settings,
-  quit.
+- 5 (core; decided 8 Dec 2026, AERA-Atari 5ee1613b, in place of XaAES on
+  Hatari's TT): common/tests/aranym (ARAnyM's 68040, EmuTOS 1.4, FreeMiNT
+  1.17.0 + XaAES, fVDI: a graphics card's screen, a CT60's Radeon, the
+  FireBee, a Vampire) at 800 x 600 in 32 bits, and, as EHypView draws
+  pictures and text in true colour (src/gem/colour.c), in 24 and 16: the
+  library shown, quit; no CRASH.LOG, no bus or address error. EmuTOS is
+  the real-TOS rule's one exception here. The TT is row 4's, under TOS 3.06.
+- 5 (mint, files), 6: common/tests/xaaes (FreeMiNT 1.17 and XaAES on
+  EmuTOS, NVDI) on its Falcon and its 68060 (a CT60's stand-in), and once
+  with the guides on a case-sensitive ext2 drive (6.6): the library,
+  Settings, quit.
 - 7: the FireBee stand-in (a 68060, so not the FireBee build's ColdFire
   code: that is make cf-test's) has the standard build refuse, as the
   guidelines' 7.4 wants: tests/hatari/firebee_test.py on FireBee:16 and
@@ -123,7 +130,7 @@ def xaaes():
     run = os.path.join(ROOT, "common", "tests", "xaaes", "run.py")
     steps = ("until EHV menu shown;until EHV library;ctrl ,;until EHV dialog settings;key 0x01;"
              "until EHV dialog-closed settings;ctrl q;until EHV quit-step out of the AES")
-    for row, mach, ext2, group in (("5", "falcon", False, "mint"), ("5", "tt", False, "core"),
+    for row, mach, ext2, group in (("5", "falcon", False, "mint"),
                                    ("5", "falcon", True, "files"), ("6", "ct60", False, "files")):
         if not wanted(row, group):
             continue
@@ -158,6 +165,43 @@ def xaaes():
         note(row, ok, what + ("" if ok else " (see %s.out, %s/hatari.log)" % (work, work)), group)
     note("6", True, "plain TOS on a 68060: machines.py has no such machine; the 68060 runs as XaAES's "
          "ct60 (above); the FireBee stand-in's 68060 (row 7) has the standard build refuse", "files") if wanted("6", "files") else None
+
+
+def aranym():
+    """row 5: a graphics card's screen (ARAnyM, fVDI), 32, 24 and 16 bits"""
+    if not wanted("5", "core"):
+        return
+    run = os.path.join(ROOT, "common", "tests", "aranym", "run.py")
+    if not os.path.exists(run):
+        note("5", False, "MiNT + XaAES on a 32-bit screen: common/ has no tests/aranym (sync common/ to "
+             "AERA-Atari's common 0ab8f97a or later)", "core")
+        return
+    if not shutil.which("aranym"):
+        note("5", False, "MiNT + XaAES on a 32-bit screen: needs aranym (apt install aranym)", "core")
+        return
+    steps = "until EHV menu shown;until EHV library;wait 3;shot;ctrl q;until EHV quit;wait 6"
+    for depth in (32, 24, 16):
+        name = "gate-aranym-%d" % depth
+        work = os.path.join(OUT, name)
+        src = os.path.join(OUT, name + "-files")
+        shutil.rmtree(work, ignore_errors=True)
+        shutil.rmtree(src, ignore_errors=True)
+        os.makedirs(src)
+        with open(os.path.join(src, "ST-GUIDE.INF"), "w", newline="") as f:
+            f.write("PATHS=C:\\FIXT\r\nREF=C:\\FIXT\\ALL.REF\r\n")
+        with open(os.path.join(src, "ehypview.inf"), "w", newline="") as f:
+            f.write("; NatFeats for the test rigs (written by the rigs only)\r\nNATFEATS=1\r\n")
+        args = ["python3", run, work, os.path.join(HDIR, "EHYPVIEW.PRG"), "--depth", str(depth),
+                "--steps", steps, "--copy", os.path.join(src, "ST-GUIDE.INF"), os.path.join(src, "ehypview.inf"),
+                os.path.join(HDIR, "FIXT")]
+        r = subprocess.run(args, capture_output=True, text=True)
+        out = os.path.join(work, "out")
+        ok = r.returncode == 0 and not crash_log(out)
+        with open(work + ".out", "w") as f:
+            f.write(r.stdout + r.stderr)
+        what = ("ARAnyM (68040), EmuTOS 1.4, FreeMiNT 1.17.0 + XaAES, fVDI at 800x600x%d: the library, quit"
+                % depth)
+        note("5", ok, what + ("" if ok else " (see %s.out, %s/aranym.log)" % (work, work)), "core")
 
 
 def firebee():
@@ -259,6 +303,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     xvfb = None
     boots()
+    aranym()
     xaaes()
     firebee()
     accessory()
