@@ -1,6 +1,6 @@
 # EHypView - user guide
 
-A hypertext viewer for the Atari ST, STE, TT and Falcon: EHypView reads and searches `.HYP`
+A hypertext viewer for the Atari ST, STE, TT and Falcon, a CT60, a Vampire V4SA and the FireBee: EHypView reads and searches `.HYP`
 hypertexts, the help that Atari programs come with. It runs as a program or as a desk accessory,
 finds every hypertext on your drives by itself, and is the help viewer your other programs open
 when you press Help.
@@ -38,7 +38,7 @@ library](#the-library).
 bookmarks, and the index stay; an index from an older EHypView that the new one can't read is made
 again.
 
-**Needs:** any ST, STE, TT or Falcon with 1 MB or more (the accessory 2 MB or more: on a smaller
+**Needs:** any ST, STE, TT or Falcon, a CT60, a Vampire V4SA or a FireBee, with 1 MB or more (the accessory 2 MB or more: on a smaller
 machine its Desk entry says so, and the program is the reader); TOS, EmuTOS, MagiC or MiNT; a screen 640
 pixels wide or more (on a narrower one the accessory still shows the pages other programs ask for). NVDI, SpeedoGDOS or another GDOS is optional, for more fonts.
 

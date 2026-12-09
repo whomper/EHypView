@@ -44,13 +44,12 @@ each file on its own, and all of them together in `ehypview-x.y.zip` (the files 
 **To update,** copy the new files over the old ones. `EHYPVIEW.INF`, with your settings and bookmarks,
 and the index stay; an index from an older EHypView that the new one can't read is made again.
 
-**Needs:** any ST, STE, TT or Falcon, with 1 MB or more (one build for all of them; the FireBee's
-own ColdFire build is still to come, see the [roadmap](DESIGN.md#roadmap)); TOS, EmuTOS, MagiC,
+**Needs:** any ST, STE, TT or Falcon, a CT60 or a Vampire V4SA, with 1 MB or more (one build for all
+of them), or a FireBee with its own package (`ehypview-x.y-firebee.zip`); TOS, EmuTOS, MagiC,
 or MiNT (MultiTOS, XaAES, N.AES); a screen 640 pixels wide or more (in ST low and other screens 320
 pixels wide, the accessory still shows the pages other programs ask for, but doesn't open from the
-Desk menu). NVDI, SpeedoGDOS or another GDOS is optional, for more fonts. On a 1 MB ST the accessory
-also loads beside ECal's or EContact's (the ST editions), with less memory of its own (64 to 105 KB
-instead of 160 KB). Of those two, only one fits on a 1 MB ST.
+Desk menu). NVDI, SpeedoGDOS or another GDOS is optional, for more fonts. The accessory needs 2 MB
+or more: on a smaller machine its Desk entry says so, and `EHYPVIEW.PRG` is the reader.
 
 **Under TOS, put Atari's `FOLDR100.PRG` first in `AUTO`**, renamed for more room (`FOLDR400.PRG`).
 TOS keeps an entry in a small internal pool for every folder a program or accessory has looked
