@@ -508,7 +508,9 @@ pagebench: $(ATARI)/pagebench.elf $(HOST)/pagebench
 # with the host's: the HYP reader, the pages, the index, the search
 CF_CHECK_OBJ = $(patsubst $(ATARI)/%,build/cf/atari/%,$(filter-out $(ATARI)/crt0.o,$(RT_OBJ) $(XCORE_OBJ) \
                $(ATARI)/ehvcheck.o)) build/cf/rt/ll64.o
-QEMU_CF ?= $(or $(shell command -v qemu-m68k 2>/dev/null),$(shell command -v qemu-m68k-static 2>/dev/null)) -cpu cfv4e
+# -B: a guest base, so the stub's TOS low memory at 0 maps wherever the
+# host keeps vm.mmap_min_addr above 0
+QEMU_CF ?= $(or $(shell command -v qemu-m68k 2>/dev/null),$(shell command -v qemu-m68k-static 2>/dev/null)) -B 0x40000000 -cpu cfv4e
 CF_GCC  = m68k-linux-gnu-gcc -mcpu=5475
 build/cf/EHVCHECK.PRG: $(ATARI)/ehvcheck.elf common/tools/mkfirebee.py
 	python3 common/tools/mkfirebee.py --elf $(ATARI)/ehvcheck.elf --outdir build/cf/ $@
