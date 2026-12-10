@@ -245,7 +245,7 @@ def aranym():
             f.write("; NatFeats for the test rigs (written by the rigs only)\r\nNATFEATS=1\r\n")
         args = ["python3", run, work, os.path.join(HDIR, "EHYPVIEW.PRG"), "--depth", str(depth),
                 "--steps", steps, "--copy", os.path.join(src, "ST-GUIDE.INF"), os.path.join(src, "ehypview.inf"),
-                os.path.join(HDIR, "FIXT")]
+                os.path.join(HDIR, "FIXT"), "--expect", "EHV quit "]   # the last line, a clean end (quit-step is earlier)
         r = subprocess.run(args, capture_output=True, text=True)
         out = os.path.join(work, "out")
         ok = r.returncode == 0 and not crash_log(out)

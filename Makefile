@@ -240,6 +240,10 @@ $(ATARI)/bookmark.o: src/view/bookmark.c src/view/bookmark.h $(XHDRS) | $(ATARI)
 	$(XCC) $(XFLAGS) -Isrc/view -std=c99 -pedantic -Wshadow -c -o $@ $<
 $(ATARI)/%.o: src/gem/%.c src/gem/*.h src/view/*.h $(XHDRS) | $(ATARI)
 	$(XCC) $(XFLAGS) -Isrc/view -Isrc/gem -std=gnu99 -c -o $@ $<
+# EHypView's library window, named as it is: common/ui has a libwin.c of
+# its own (EMail's), which the common/ui rule above would otherwise take
+$(ATARI)/libwin.o: src/gem/libwin.c src/gem/*.h src/view/*.h $(XHDRS) | $(ATARI)
+	$(XCC) $(XFLAGS) -Isrc/view -Isrc/gem -std=gnu99 -c -o $@ $<
 $(ATARI)/ehvcheck.o: tests/ehvcheck.c $(XHDRS) | $(ATARI)
 	$(XCC) $(XFLAGS) -std=gnu99 -c -o $@ $<
 $(ATARI)/pagebench.o: tests/pagebench.c $(XHDRS) | $(ATARI)
