@@ -240,6 +240,10 @@ $(ATARI)/bookmark.o: src/view/bookmark.c src/view/bookmark.h $(XHDRS) | $(ATARI)
 	$(XCC) $(XFLAGS) -Isrc/view -std=c99 -pedantic -Wshadow -c -o $@ $<
 $(ATARI)/%.o: src/gem/%.c src/gem/*.h src/view/*.h $(XHDRS) | $(ATARI)
 	$(XCC) $(XFLAGS) -Isrc/view -Isrc/gem -std=gnu99 -c -o $@ $<
+# EHypView's library window, named as it is: common/ui has a libwin.c of
+# its own (EMail's), which the common/ui rule above would otherwise take
+$(ATARI)/libwin.o: src/gem/libwin.c src/gem/*.h src/view/*.h $(XHDRS) | $(ATARI)
+	$(XCC) $(XFLAGS) -Isrc/view -Isrc/gem -std=gnu99 -c -o $@ $<
 $(ATARI)/ehvcheck.o: tests/ehvcheck.c $(XHDRS) | $(ATARI)
 	$(XCC) $(XFLAGS) -std=gnu99 -c -o $@ $<
 $(ATARI)/pagebench.o: tests/pagebench.c $(XHDRS) | $(ATARI)
@@ -470,11 +474,13 @@ gate-test: atari $(HATARI_DIR)/ASKHELP.PRG $(HATARI_DIR)/LAUNCH.PRG build/fb/ACO
 # pictures and text in colour in every screen mode: Falcon 4, 16, 256 and
 # true colour, ST medium, TT medium, low and high, checked pixel by pixel
 # (screenshots in build/colour)
-# the README's pictures, taken in Hatari on the Falcon with the family's
-# guides from their releases: docs/screenshot.png and the others
-# (tests/run_gui.py's SHOT_STEPS; needs hatari, Xvfb, xdotool, network)
+# the showcase pictures (the guidelines 1.5): docs/screenshot.png, the
+# README's, and docs/'s two, taken in Hatari on the reference configuration
+# (Falcon-4:256, TOS 4.04, NVDI) with five of the family's guides
+# (tests/tools/familyguides.sh HCP first; tests/run_gui.py's SHOWCASE_STEPS
+# and SHOT_STEPS; needs hatari, Xvfb, xdotool)
 shots: atari help $(HATARI_DIR)/LAUNCH.PRG
-	python3 tests/run_gui.py $(HATARI_DIR) build/shots shots
+	AERA_WITH_NVDI=1 SHOT_GUIDES=$${SHOT_GUIDES:-build/family/five} python3 tests/run_gui.py $(HATARI_DIR) build/shots shots
 
 colour-test: atari $(HATARI_DIR)/ASKHELP.PRG $(HATARI_DIR)/LAUNCH.PRG
 	python3 tests/run_colour.py $(HATARI_DIR) build/colour
@@ -504,7 +510,9 @@ pagebench: $(ATARI)/pagebench.elf $(HOST)/pagebench
 # with the host's: the HYP reader, the pages, the index, the search
 CF_CHECK_OBJ = $(patsubst $(ATARI)/%,build/cf/atari/%,$(filter-out $(ATARI)/crt0.o,$(RT_OBJ) $(XCORE_OBJ) \
                $(ATARI)/ehvcheck.o)) build/cf/rt/ll64.o
-QEMU_CF ?= $(or $(shell command -v qemu-m68k 2>/dev/null),$(shell command -v qemu-m68k-static 2>/dev/null)) -cpu cfv4e
+# -B: a guest base, so the stub's TOS low memory at 0 maps wherever the
+# host keeps vm.mmap_min_addr above 0
+QEMU_CF ?= $(or $(shell command -v qemu-m68k 2>/dev/null),$(shell command -v qemu-m68k-static 2>/dev/null)) -B 0x40000000 -cpu cfv4e
 CF_GCC  = m68k-linux-gnu-gcc -mcpu=5475
 build/cf/EHVCHECK.PRG: $(ATARI)/ehvcheck.elf common/tools/mkfirebee.py
 	python3 common/tools/mkfirebee.py --elf $(ATARI)/ehvcheck.elf --outdir build/cf/ $@

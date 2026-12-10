@@ -1655,7 +1655,7 @@ def refile():
 # (decided 28 Oct 2026: the pictures shown are the 256-colour ones; MACHINE=
 # another); each step's screenshot named in SHOT_FILES goes to docs/
 SHOT_GUIDE = r"C:\GUIDES\EHYPVIEW.HYP"
-SHOT_MACHINE = os.environ.get("MACHINE", "Falcon:256")
+SHOT_MACHINE = os.environ.get("MACHINE", "Falcon-4:256")     # with AERA_WITH_NVDI=1 (make shots)
 LONGDIR = r"C:\HYPTEXT\PROGRAMS\DEVELOP\GEMLIB\MANUALS\ENGLISH"
 
 
@@ -1681,7 +1681,7 @@ SHOT_STEPS = [
     ([BACKSPACE] * 6, ['search "" 6']),
     ([DOWN] * 3 + [("hover", 330, 250), ("still", 10)], []),          # screenshot.png: EMail
     ([("type", "remind")], ['search "remind" *']),
-    ([("hover", 330, 250), ("still", 10)], []),                       # library.png
+    ([("hover", 639, 479), ("still", 10)], []),                       # library.png
     ([BACKSPACE] * 6, ['search "" 6']),
     ([item(OPTIONS, 0)], ["menu settings", "dialog settings *"]),
     (in_settings(("click",) + SET_LIBRARY), ["settings-page library"]),
@@ -1692,12 +1692,74 @@ SHOT_STEPS = [
                 "index 6 guides"]),
     ([LEFT], ["library-focus subjects"]),
     (to_pane("Communication"), []),
-    ([RETURN, DOWN, ("hover", 330, 250), ("still", 10)], []),         # library-panes.png
+    ([RETURN, DOWN, ("hover", 639, 479), ("still", 10)], []),         # library-panes.png
     ([("ctrl", Q)], ["quit"]),
 ]
-SHOT_FILES = {5: "toolbar.png", 8: "screenshot.png", 10: "library.png", 15: "settings.png",
-              21: "library-panes.png"}
+# docs/'s two besides the README's (the guidelines 1.5: three at most)
+SHOT_FILES = {10: "library.png", 20: "library-panes.png"}
 WINDOW_SHOT = 4                 # made into docs/help/WINDOW.IMG (helpfront.py thumb, as CLAUDE.md says)
+
+
+# the showcase picture (the guidelines 1.5, AERA-Atari d6080271): the
+# README's, the program's richest view: EHypView's own guide on its front
+# page with its pictures, the library beside it with the family's guides
+# (SHOT_GUIDES), on the reference configuration (Falcon-4:256, TOS 4.04,
+# NVDI), the pointer in the screen's corner; SHOWCASE_WINDOW is the library's
+# place (WINDOW=), and the picture goes to docs/screenshot.png
+SHOWCASE_WINDOW = os.environ.get("SHOWCASE_WINDOW", "0,236,360,244")
+SHOWCASE_STEPS = [
+    ([], ["menu shown", "page %s Main" % SHOT_GUIDE, "index 6 guides"]),
+    ([("ctrl", L)], ["library 6"]),
+    ([("hover", 639, 479), ("still", 15)], []),                       # screenshot.png
+    ([("ctrl", Q)], ["quit"]),
+]
+SHOWCASE_SHOT = 2
+
+
+def shot_guides(d):
+    """the family's guides from SHOT_GUIDES, and EHypView's own, in C:\\GUIDES"""
+    import shutil
+    g = os.path.join(d, "GUIDES")
+    os.makedirs(g, exist_ok=True)
+    src = os.environ.get("SHOT_GUIDES")
+    if not src or not os.path.isdir(src):
+        print("FAIL  shots: SHOT_GUIDES= names no folder of hypertexts (the pictures show five, with EHypView's own six)")
+        return False
+    for f in os.listdir(src):
+        if f.upper().endswith((".HYP", ".REF")):
+            shutil.copy(os.path.join(src, f), os.path.join(g, f.upper()))
+    for f in ("EHYPVIEW.HYP", "EHYPVIEW.REF"):
+        shutil.copy(os.path.join("binary", f), g)
+    return True
+
+
+def showcase():
+    import shutil
+    d = copy_dir("showcase", "", "RECENT1=%s|Main|EHypView - hypertexts for the Atari\n"
+                 "RECENT2=C:\\GUIDES\\ECAL.HYP|Main|ECal\n"
+                 "WINDOW=%s\n" % (SHOT_GUIDE, SHOWCASE_WINDOW), start=SHOT_GUIDE)
+    shutil.rmtree(os.path.join(d, "FIXT"))
+    if not shot_guides(d):
+        return False
+    xvfb = start_xvfb()
+    try:
+        ok = run_scenario("showcase", d, SHOWCASE_STEPS, auto=LAUNCH, windowed=True, machine=SHOT_MACHINE)
+    finally:
+        xvfb.terminate()
+    if ok:
+        palette_png(os.path.join(OUT, "showcase-%02d.png" % SHOWCASE_SHOT), "docs/screenshot.png")
+        print("      docs/screenshot.png: showcase-%02d.png" % SHOWCASE_SHOT)
+    return ok
+
+
+def palette_png(src, dst):
+    """a screenshot saved as a palette PNG (the guidelines 1.5): a 256-colour
+    screen has no more colours than a palette holds"""
+    from PIL import Image
+    im = Image.open(src).convert("RGB")
+    if len(im.getcolors(1 << 24)) > 256:
+        raise SystemExit("%s: more than 256 colours" % src)
+    im.convert("P", palette=Image.Palette.ADAPTIVE, colors=256, dither=Image.Dither.NONE).save(dst, optimize=True)
 
 
 def shots():
@@ -1706,18 +1768,9 @@ def shots():
                  "RECENT1=%s|Main|EHypView - hypertexts for the Atari\n"
                  "RECENT2=C:\\GUIDES\\ECAL.HYP|Reminders|ECal - Reminders\n" % SHOT_GUIDE, start=SHOT_GUIDE)
     shutil.rmtree(os.path.join(d, "FIXT"))
-    g = os.path.join(d, "GUIDES")
-    os.makedirs(g)
     os.makedirs(os.path.join(d, *LONGDIR[3:].split("\\")))
-    src = os.environ.get("SHOT_GUIDES")
-    if not src or not os.path.isdir(src):
-        print("FAIL  shots: SHOT_GUIDES= names no folder of hypertexts (the pictures show six guides)")
+    if not shot_guides(d):
         return False
-    for f in os.listdir(src):
-        if f.upper().endswith((".HYP", ".REF")):
-            shutil.copy(os.path.join(src, f), os.path.join(g, f.upper()))
-    for f in ("EHYPVIEW.HYP", "EHYPVIEW.REF"):
-        shutil.copy(os.path.join("binary", f), g)
     xvfb = start_xvfb()
     try:
         ok = run_scenario("shots", d, SHOT_STEPS, auto=LAUNCH, windowed=True, machine=SHOT_MACHINE)
@@ -1725,7 +1778,7 @@ def shots():
         xvfb.terminate()
     if ok:
         for n, name in SHOT_FILES.items():
-            shutil.copy(os.path.join(OUT, "shots-%02d.png" % n), os.path.join("docs", name))
+            palette_png(os.path.join(OUT, "shots-%02d.png" % n), os.path.join("docs", name))
             print("      docs/%s: shots-%02d.png" % (name, n))
         helpfront = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "common", "tools",
                                  "helpfront.py")
@@ -1741,7 +1794,7 @@ def shots():
 def main():
     os.makedirs(OUT, exist_ok=True)
     if sys.argv[3:] == ["shots"]:                   # make shots: the README's pictures
-        return 0 if shots() else 1
+        return 0 if showcase() and shots() else 1
     if sys.argv[3:] == ["arrowed"]:                 # one click, one step alone
         return 0 if arrowed() else 1
     if sys.argv[3:] == ["stfield"]:                 # the ST's long field alone

@@ -86,6 +86,11 @@ the published description.
 
 ## Tests
 
+EHypView is tested on a real Falcon (TOS 4.04, NVDI, an accelerated 68030) before and after each
+release, and is in daily use there. The rigs below add the machines nobody here owns, emulated: the
+ST, STE and TT, the FireBee and the 68060 (Hatari, ARAnyM and qemu), with the reference Falcon among
+them so every change is checked there before it reaches the real one.
+
 ```sh
 make test         # unit and golden tests on this computer
 make asan         # the same with AddressSanitizer and UBSan

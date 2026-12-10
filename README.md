@@ -61,14 +61,16 @@ Releases and the guide: [docs/DEVELOPING.md](docs/DEVELOPING.md).
 ```
 src/        the core (.HYP files, the index, search), the viewer, and the GEM program
 common/     the AERA programs' shared code (from AERA-Atari)
-tests/      unit and golden tests, the Hatari and ARAnyM rigs
+tests/      unit and golden tests, and the rigs for the emulated machines
 docs/       the guide's source, design, file formats
 ```
 
 ## Tests
 
-`make test` runs the unit and golden tests on this computer. Every release passes the family's gate on
-real TOS, NVDI and MiNT, and a speed run against the last release: [docs/DEVELOPING.md](docs/DEVELOPING.md#tests).
+EHypView is tested on a real Falcon and in daily use there, and on the family's emulated machines:
+every release passes the family's gate (the ST, TT, Falcon, MiNT, a CT60 and the FireBee) and a speed
+run against the last release. `make test` runs the unit and golden tests on this computer; the rest is in
+[docs/DEVELOPING.md](docs/DEVELOPING.md#tests).
 
 ## Licence
 
