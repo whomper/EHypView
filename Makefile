@@ -474,11 +474,13 @@ gate-test: atari $(HATARI_DIR)/ASKHELP.PRG $(HATARI_DIR)/LAUNCH.PRG build/fb/ACO
 # pictures and text in colour in every screen mode: Falcon 4, 16, 256 and
 # true colour, ST medium, TT medium, low and high, checked pixel by pixel
 # (screenshots in build/colour)
-# the README's pictures, taken in Hatari on the Falcon with the family's
-# guides from their releases: docs/screenshot.png and the others
-# (tests/run_gui.py's SHOT_STEPS; needs hatari, Xvfb, xdotool, network)
+# the showcase pictures (the guidelines 1.5): docs/screenshot.png, the
+# README's, and docs/'s two, taken in Hatari on the reference configuration
+# (Falcon-4:256, TOS 4.04, NVDI) with five of the family's guides
+# (tests/tools/familyguides.sh HCP first; tests/run_gui.py's SHOWCASE_STEPS
+# and SHOT_STEPS; needs hatari, Xvfb, xdotool)
 shots: atari help $(HATARI_DIR)/LAUNCH.PRG
-	python3 tests/run_gui.py $(HATARI_DIR) build/shots shots
+	AERA_WITH_NVDI=1 SHOT_GUIDES=$${SHOT_GUIDES:-build/family/five} python3 tests/run_gui.py $(HATARI_DIR) build/shots shots
 
 colour-test: atari $(HATARI_DIR)/ASKHELP.PRG $(HATARI_DIR)/LAUNCH.PRG
 	python3 tests/run_colour.py $(HATARI_DIR) build/colour
