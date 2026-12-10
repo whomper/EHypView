@@ -126,6 +126,12 @@ ACCEPTED = {
     # event call): EHypView 120.0 -> 122.3 ms (layout_work +1.58, nibbles +0.70), TOS
     # 3.9 -> 4.0, NVDI 81.7 -> 81.8, and the instructions the same (layout_work 564,304,
     # row_keys 36,024, nibbles 33,280 in both; 644,689 and 644,750 in all)
+    # 2.16 (cleared by the hub on gemprof, 10 Dec 2026: the same work, timing): the
+    # front page's page scroll on ST:mono, 185 in 2.15 and 190 in 2.16 (drawn whole
+    # 180 -> 185-190, within its 300). gemprof on Shift+Clr/Home's redraw (scroll_to
+    # to the next event call): EHypView 74.10 -> 74.09 ms, TOS 103.95 -> 103.78; a data
+    # pad back to 2.15's places modulo 256 left the time as it was
+    ("a front page (program): a page scrolled (Shift+Down)", "ST:mono"): 190,
 }
 
 results = {}                    # (action, limit) -> {machine: ms}
