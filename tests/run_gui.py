@@ -1681,7 +1681,7 @@ SHOT_STEPS = [
     ([BACKSPACE] * 6, ['search "" 6']),
     ([DOWN] * 3 + [("hover", 330, 250), ("still", 10)], []),          # screenshot.png: EMail
     ([("type", "remind")], ['search "remind" *']),
-    ([("hover", 330, 250), ("still", 10)], []),                       # library.png
+    ([("hover", 639, 479), ("still", 10)], []),                       # library.png
     ([BACKSPACE] * 6, ['search "" 6']),
     ([item(OPTIONS, 0)], ["menu settings", "dialog settings *"]),
     (in_settings(("click",) + SET_LIBRARY), ["settings-page library"]),
@@ -1692,11 +1692,11 @@ SHOT_STEPS = [
                 "index 6 guides"]),
     ([LEFT], ["library-focus subjects"]),
     (to_pane("Communication"), []),
-    ([RETURN, DOWN, ("hover", 330, 250), ("still", 10)], []),         # library-panes.png
+    ([RETURN, DOWN, ("hover", 639, 479), ("still", 10)], []),         # library-panes.png
     ([("ctrl", Q)], ["quit"]),
 ]
 # docs/'s two besides the README's (the guidelines 1.5: three at most)
-SHOT_FILES = {10: "library.png", 21: "library-panes.png"}
+SHOT_FILES = {10: "library.png", 20: "library-panes.png"}
 WINDOW_SHOT = 4                 # made into docs/help/WINDOW.IMG (helpfront.py thumb, as CLAUDE.md says)
 
 
@@ -1706,7 +1706,7 @@ WINDOW_SHOT = 4                 # made into docs/help/WINDOW.IMG (helpfront.py t
 # (SHOT_GUIDES), on the reference configuration (Falcon-4:256, TOS 4.04,
 # NVDI), the pointer in the screen's corner; SHOWCASE_WINDOW is the library's
 # place (WINDOW=), and the picture goes to docs/screenshot.png
-SHOWCASE_WINDOW = os.environ.get("SHOWCASE_WINDOW", "328,19,312,461")
+SHOWCASE_WINDOW = os.environ.get("SHOWCASE_WINDOW", "0,236,360,244")
 SHOWCASE_STEPS = [
     ([], ["menu shown", "page %s Main" % SHOT_GUIDE, "index 6 guides"]),
     ([("ctrl", L)], ["library 6"]),
