@@ -1676,7 +1676,8 @@ SHOT_STEPS = [
     ([("type", "viewer")], ['search "viewer" *']),
     ([RETURN], ["page %s The viewer" % SHOT_GUIDE]),
     ([("hover", 620, 470), ("still", 10)], []),                       # the help's WINDOW.IMG
-    ([("hover", 20, 90), ("still", 10)], []),                         # toolbar.png: Back's tip
+    ([("hover", 22, 73)], ["tip back"]),                              # toolbar.png: Back's tip
+    ([("still", 10)], []),
     ([("ctrl", L)], ["library 6"]),
     ([BACKSPACE] * 6, ['search "" 6']),
     ([DOWN] * 3 + [("hover", 330, 250), ("still", 10)], []),          # screenshot.png: EMail
@@ -1695,8 +1696,10 @@ SHOT_STEPS = [
     ([RETURN, DOWN, ("hover", 639, 479), ("still", 10)], []),         # library-panes.png
     ([("ctrl", Q)], ["quit"]),
 ]
-# docs/'s two besides the README's (the guidelines 1.5: three at most)
-SHOT_FILES = {10: "library.png", 20: "library-panes.png"}
+# docs/'s two besides the README's (the guidelines 1.5: three at most), and
+# USING.md's illustrations of a control, which the three don't count (the hub,
+# 10 Dec 2026)
+SHOT_FILES = {6: "toolbar.png", 11: "library.png", 16: "settings.png", 21: "library-panes.png"}
 WINDOW_SHOT = 4                 # made into docs/help/WINDOW.IMG (helpfront.py thumb, as CLAUDE.md says)
 
 
