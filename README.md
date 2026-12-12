@@ -17,7 +17,7 @@ pressed: a drop-in for ST-Guide, on every ST, STE, TT and Falcon, a CT60, a Vamp
 - **Quick on a plain 8 MHz ST.** A line scrolls in about 70 ms, and every release is timed against the last on an ST and a Falcon.
 - **At home on your machine.** A 1 MB ST, a CT60 Falcon, a Vampire V4SA or a FireBee; TOS, EmuTOS, MagiC or MiNT; as a program, or as an accessory that waits quietly until you need it.
 
-![EHypView on a Falcon: the library, as an outline, lists the AERA programs' guides by subject over the viewer, which shows a page of EHypView's own guide under its toolbar](docs/screenshot.png)
+![EHypView on a Falcon: the viewer shows the front page of EHypView's own guide, with its banner and the window's picture, and the library beside it lists the AERA programs' guides by subject](docs/screenshot.png)
 
 ## Getting started
 
