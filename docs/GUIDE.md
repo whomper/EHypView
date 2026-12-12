@@ -129,7 +129,11 @@ In both layouts:
 - **Type to search.** Matching page names, aliases and keywords show at once: exact matches first,
   then names starting with what you typed, then names containing it, then similar ones.
 - **Search the full text.** Return on **Search the full text for "..."** searches every page of
-  every hypertext, in the background.
+  every hypertext, in the background. The line under the title says **Searching... 45%** as it goes,
+  and Undo stops it, keeping the pages found so far; then it says **Found on 3 of 812 pages**, or
+  **Not found in 812 pages**.
+- **While it looks** through the folders, the same line says **Looking for hypertexts...**, and
+  **No hypertexts found yet.** until the first ones are in.
 - **Bookmarks** come first: all of them with an empty search, the ones that match while you type.
 - **Keys:** Up and Down to choose, Return or a click to open, Backspace to take out a letter,
   Delete to remove the bookmark chosen. ^V pastes into the search, ^X cuts it, ^C copies the
@@ -200,7 +204,8 @@ hypertext's "quit" link closes its own window.
 The **Window** menu holds **New window** (^N), **Close window** (^U) and **Next window** (^W), and
 under them EHypView's windows, the oldest first: each viewer by the title of its page, and the library
 as Hypertexts. The one in front is ticked; choosing another brings it to the front, as **Next window**
-does, bringing the one longest behind the others. The accessory has no menu bar: there ^W goes round
+does, bringing the one longest behind the others. A title longer than 30 characters is cut; with no
+window open the menu shows **No window**, greyed. The accessory has no menu bar: there ^W goes round
 them.
 
 ## Fonts
@@ -226,10 +231,11 @@ and its Font dialog lists the fonts it knows "from the next start".
 holds, on two pages. OK keeps the changes, Cancel (or Undo, or Esc) forgets them; in a folder's
 field Esc empties the field instead, as in every GEM dialog.
 
-- **General:** when the accessory looks through the library: **Opened** (the first time you open it,
+- **General:** **The accessory looks through the library:** **Opened** (the first time you open it,
   or a program asks it for a page), **At start**, **1 minute** or **5 minutes** after the Atari
   starts. It takes effect at the next start; the program always looks as it starts. Another number
-  of seconds put in `EHYPVIEW.INF` by hand is shown under the choices, and kept until you pick one.
+  of seconds put in `EHYPVIEW.INF` by hand is shown under the choices (**Now after 90 s
+  (EHYPVIEW.INF).**), and kept until you pick one.
 - **Library:** its **Layout**, **Outline** or **Two panes** (see [the library](#the-library)), and
   up to three folders to **Also look for hypertexts in**. Each is looked through with its
   subfolders, as well as the folders `ST-GUIDE.INF` names (`PATHS`, `HYPFOLD`, `REF`) and `\GUIDES`
@@ -266,7 +272,7 @@ The font is chosen with **Options > Font...**, and bookmarks from the Bookmarks 
   first time 160 KB (2 MB in TT RAM), never more than a quarter of what is free where 1 MB or more
   is, else half; after that what it measured it needs (`MEMKB=`), or what you set (`HEAPKB=`).
   Where its memory is TT RAM, it takes 64 to 128 KB of ST RAM for the pictures as well.
-- **With both installed,** they never work at once. While `EHYPVIEW.PRG` runs, **EHypView** in the
+- **With both installed,** they never work at once. While `EHYPVIEW.PRG` runs, **E-Hyper View** in the
   Desk menu brings the program's window to the front, and a font chosen in the program is the
   accessory's too the next time it opens. Under MagiC or MiNT, where the accessory runs beside
   the programs, starting `EHYPVIEW.PRG` opens the accessory instead.
@@ -295,13 +301,30 @@ The font is chosen with **Options > Font...**, and bookmarks from the Bookmarks 
 - **Iconify.** Where the AES can iconify windows (MultiTOS, MagiC, XaAES, N.AES), the viewer and the
   library shrink to EHypView's icon. A page asked for by another program brings the viewer back.
 
+## Menus
+
+The program's menu bar. The accessory has none: its commands are in the toolbar's ≡ menu and the
+right button's menu, and the rest have their keys.
+
+| Menu | Items |
+|---|---|
+| EHypView | **About EHypView...** |
+| File | **Open hypertext...** (^O, a hypertext from the file selector), **Library and search** (^L), **Quit** (^Q) |
+| Edit | **Cut** (^X), **Copy** (^C), **Paste** (^V): the page as text, or the library's search |
+| View | **Larger text** (^+), **Smaller text** (^-) |
+| Navigate | **Back** (Undo), **Forward** (⇧Undo), **Link in new window** (⇧Return), **Link in new tab** (^Return), **Main page** (^Home), **Contents** (^T), **Index** (⇧^T), **Help page** (Help), **See also...**, **Previous page** (^Left), **Next page** (^Right) |
+| Bookmarks | **Add bookmark** (^D), **Remove bookmark**, then the [bookmarks](#bookmarks) |
+| Window | **New window** (^N), **Close window** (^U), **Next window** (^W), then the [windows](#several-windows) |
+| Options | **Settings...** (^,), **Font...**, **Write a log** |
+| Help | **EHypView help**, **Keys...** |
+
 ## Keys
 
 Most menu items have a key, shown beside them in the menu.
 
 | Keys | What they do |
 |---|---|
-| click a link, or Tab / ⇧Tab then Return | follow a link |
+| click a link, or Tab / ⇧Tab then Return (or Enter) | follow a link |
 | ⇧-click a link, or ⇧Return | follow it in a new window |
 | ^-click a link, or ^Return | follow it in a new tab |
 | ^Tab / ⇧^Tab | the next tab / the one before |
@@ -312,14 +335,17 @@ Most menu items have a key, shown beside them in the menu.
 | ^T / ⇧^T | contents / index |
 | Help | the hypertext's help page; in the library, this guide |
 | arrows, ⇧arrows | scroll by a line / a page |
-| Clr/Home, ⇧Clr/Home | top / bottom |
+| Clr/Home, ⇧Clr/Home | top / bottom; in the library, the first row |
 | right mouse button, Insert | the right button's menu |
 | ^L | the library, and back to the viewer |
 | ⇧^S | in the library's Two panes, hide or show the subjects |
 | ^N | a new window, with the same page |
 | ^D | bookmark the page |
 | ^O | open a hypertext |
-| ^C | copy the page, as text |
+| ^C | copy the page, as text; in the library, the hypertext chosen |
+| ^X / ^V | in the library, cut / paste the search |
+| Delete | in the library, remove the bookmark chosen |
+| Undo | in the library, stop a full-text search |
 | ^+ / ^- | larger / smaller text (on the keypad, or ^= and ^-) |
 | ^, | settings |
 | ^U | close the tab in front, or the window with its last |
@@ -372,6 +398,16 @@ are used as ST-Guide uses them. Its `DEFHYP` and `HYPTOP` aren't: EHypView start
   accessory still shows the pages other programs ask for there.
 - **"The system has no window left for EHypView."** GEM has only a few windows to share between
   the programs and accessories: close one and try again.
+- **"There's no memory left for another window."** Each window needs memory for its page: close
+  one and try again.
+- **"EHypView can't draw: the screen's workstation couldn't be opened."** Most often there was too
+  little memory: close a program or an accessory.
+- **"EHypView's guide, EHYPVIEW.HYP, isn't in the library."** Help > EHypView help, Keys... or the
+  library's Help key found no guide: copy `EHYPVIEW.HYP` into `\GUIDES`, or next to `EHYPVIEW.PRG`.
+- **"EHYPVIEW.PRG is for the FireBee"** (or for the ST, TT and Falcon, or the same for
+  `EHYPVIEW.ACC`): the other package is the one for this machine; see [Installing](#installing).
+- **"A subject's name has no "/"."** Rename subject... takes a name without a part: a part goes
+  under a subject when you drag its hypertexts there.
 
 ## About EHypView
 
