@@ -121,8 +121,10 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
 
 ## Talking with the owner
 
-- Write to the owner only when he has a decision to make, with a short context: no progress or in-between
-  messages.
+- **Messages to the owner** (decided 12 Dec 2026; the guidelines' "Messages to the owner"): only when a
+  milestone is reached (a release out, a phase done, a body of work finished), an analysis has reached its
+  conclusion, or the owner has a decision to make. No intermediate steps or progress logs; work between
+  milestones goes to the hub.
 - When presenting an analysis, give just the information, your assessment of it and what he should do.
 - Messages to the AERA Orchestrator session stay as they are.
 
