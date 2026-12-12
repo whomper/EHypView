@@ -357,6 +357,18 @@ beyond a tick; the IMAGES start on Falcon-4:256 with NVDI, 230 -> 240, cleared b
 data placement with the same instructions (gemprof; tests/hatari/speed.py's note). The speed rig has no
 held-arrow row: the arrowed case holds them. Back in maintenance mode.
 
+**2.16 (10 Dec 2026), bold text on true-colour screens** (decided 10 Dec 2026: release all four, the
+backlog emptied; maintenance lifted for this release only, the AERA Orchestrator's go):
+- a subject's bold heading and the About box's name drawn on a graphics card's 16, 24 and 32-bit screen
+  (common to 9b0765b45); gate row 5 on ARAnyM checks their pixels; EHypView's own libwin.c built by its
+  own rule; cf-test's qemu with a guest base (`-B`);
+- the guidelines 1.5-1.7: the docs' real-Falcon wording, docs/CORPUS.md, and `make shots` making the
+  README's showcase picture, the library's two and USING.md's toolbar and Settings illustrations (on main
+  after approval, 10 Dec 2026; illustrations don't count toward the three).
+The gate: the checks, the full gate (all rows), the speed pairs against 2.15 with no row slower beyond a
+tick; the front page's page scroll on ST:mono, 185 -> 190, cleared by the AERA Orchestrator as timing on
+gemprof (tests/hatari/speed.py's note). Back in maintenance mode.
+
 ### UI backlog (the owner's UI decisions, 9 Nov 2026; AERA-Atari a261597, standards/ui)
 
 All done (2.0, 2.1 and 2.11; checked against the code 26 Nov 2026): the list stays as the record of where
