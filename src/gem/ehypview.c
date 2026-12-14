@@ -3174,32 +3174,65 @@ static int tip_text(short mx, short my, char *out, int size)
    in front (the toolbar's, a tab, the library's Open and Index, the
    Continue buttons): shown pressed at once, and again as the mouse comes
    back over it; 1 when let go over it, its action then (the guidelines,
-   5.8). Window win covered: 1, nothing drawn on it */
+   5.8). Window win not in front: 1, nothing drawn on it. The box is
+   drawn only in the window's rectangles, read under the lock: under a
+   multitasking AES (XaAES, MyAES) another program's window may lie over
+   part of it (the hub's audit, 13 Dec 2026; EUpdate 0f0dc955) */
+#define PRESS_RECTS 16
+
+static short press_n;                  /* the box's pieces in the window's rectangles */
+static short press_r[PRESS_RECTS][4];  /* each x1, y1, x2, y2 */
+
+static void press_xor(void)
+{
+	short k;
+
+	graf_mouse(M_OFF, NULL);
+	for (k = 0; k < press_n; k++)
+	{
+		text_clip(vdi_h, press_r[k]);
+		scr_xor(vdi_h, press_r[k]);    /* common's: by the CPU on TOS's screen */
+	}
+	text_noclip(vdi_h);
+	graf_mouse(M_ON, NULL);
+}
+
 int app_press_box(short win, short x, short y, short w, short h)
 {
-	short mx, my, mb, ks, in = 1, now, pxy[4];
+	short mx, my, mb, ks, in = 1, now, rx, ry, rw, rh;
 	int took;
 
-	if (top_window() != win)
-		return 1;
-
-	pxy[0] = (short) (x + 1);
-	pxy[1] = (short) (y + 1);
-	pxy[2] = (short) (x + w - 2);
-	pxy[3] = (short) (y + h - 2);
 	took = press_update_begin();
-	graf_mouse(M_OFF, NULL);
-	scr_xor(vdi_h, pxy);                   /* common's: by the CPU on TOS's screen */
-	graf_mouse(M_ON, NULL);
+	if (top_window() != win)
+	{
+		press_update_end(took);
+		return 1;
+	}
+	press_n = 0;
+	wind_get(win, WF_FIRSTXYWH, &rx, &ry, &rw, &rh);
+	while (rw > 0 && rh > 0 && press_n < PRESS_RECTS)
+	{
+		short ix = (short) (x + 1), iy = (short) (y + 1), iw = (short) (w - 2), ih = (short) (h - 2);
+
+		if (intersect(&ix, &iy, &iw, &ih, rx, ry, rw, rh) &&
+		    intersect(&ix, &iy, &iw, &ih, desk_x, desk_y, desk_w, desk_h))
+		{
+			press_r[press_n][0] = ix;
+			press_r[press_n][1] = iy;
+			press_r[press_n][2] = (short) (ix + iw - 1);
+			press_r[press_n][3] = (short) (iy + ih - 1);
+			press_n++;
+		}
+		wind_get(win, WF_NEXTXYWH, &rx, &ry, &rw, &rh);
+	}
+	press_xor();
 	for (;;)
 	{
 		graf_mkstate(&mx, &my, &mb, &ks);
 		now = (short) (mx >= x && mx < x + w && my >= y && my < y + h);
 		if (now != in)
 		{
-			graf_mouse(M_OFF, NULL);
-			scr_xor(vdi_h, pxy);
-			graf_mouse(M_ON, NULL);
+			press_xor();
 			in = now;
 		}
 		if (!(mb & 1))
@@ -3207,11 +3240,7 @@ int app_press_box(short win, short x, short y, short w, short h)
 		evnt_timer_(10);
 	}
 	if (in)
-	{
-		graf_mouse(M_OFF, NULL);
-		scr_xor(vdi_h, pxy);
-		graf_mouse(M_ON, NULL);
-	}
+		press_xor();
 	vswr_mode(vdi_h, MD_REPLACE);
 	press_update_end(took);
 	return in;

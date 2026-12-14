@@ -563,7 +563,7 @@ dist: atari help
 clean:
 	rm -rf build binary dist
 
-.PHONY: icons all help test asan m68k-test atari dist hatari-test gui-test quiet-test speed-test gate-test colour-test acc-files-test small-acc-test accnvdi-test clean FORCE
+.PHONY: icons all help test asan m68k-test atari dist hatari-test gui-test quiet-test speed-test gate-test colour-test acc-files-test small-acc-test overlap-test accnvdi-test clean FORCE
 
 # each file names the other (the guidelines, 7.4): the 68000 build on the
 # FireBee stand-in, the FireBee build on a Falcon, in Hatari's AES trace
@@ -598,3 +598,10 @@ $(HATARI_DIR)/HELDRUN.PRG: $(ATARI)/heldrun.elf common/tools/elf2tos.py
 small-acc-test: atari build/fb/ACOPEN.PRG $(HATARI_DIR)/ASKHELP.PRG $(HATARI_DIR)/HELDRUN.PRG \
 		$(HATARI_DIR)/HELDFAST.PRG $(HATARI_DIR)/HELDSLOW.PRG
 	python3 tests/hatari/small_acc.py $(HATARI_DIR) build/fb/ACOPEN.PRG build/smallacc
+
+# another program's window over a viewer under FreeMiNT and XaAES (the
+# hub's audit, 13 Dec 2026): nothing of EHypView's drawn on it, the page
+# drawn again where it was (tests/hatari/overlap_test.py; needs make base
+# in common/tests/xaaes); the reference NVDI when it is here
+overlap-test: atari
+	python3 tests/hatari/overlap_test.py build/overlap falcon $(if $(wildcard $(HOME)/.aera/nvdi/x/auto/nvdi.prg),--nvdi)
