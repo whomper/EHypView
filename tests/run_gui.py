@@ -1794,6 +1794,24 @@ def shots():
     return ok
 
 
+# the short set (decided 14 Dec 2026, for a release carrying a common
+# sync of the dialogs' FMD_START and FMD_FINISH): one boot on a machine,
+# a pop-up, Settings and the About box opened and closed by keys
+SHORT_STEPS = [
+    ([], ["menu shown", "page %s Main" % BASIC]),
+    ([], ["index 5 guides"]),
+    ([TAB] * 3, ["select 2", "select 2", "select 3"]),  # (as STEPS: the first link twice)
+    ([RETURN], ["popup Pop"]),                         # the pop-up node
+    ([ESC], ["popup-closed Pop"]),
+    ([("ctrl", COMMA)], ["dialog settings *"]),        # Settings
+    ([ESC], ["dialog-closed settings cancel"]),
+    ([INSERT, UP, RETURN], ["menu about", "dialog about *"]),  # Insert's menu, About last
+    ([RETURN], []),
+    ([("wait", 2)], []),
+    ([TAB], ["select 4"]),                             # the page answers again
+]
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     if sys.argv[3:] == ["shots"]:                   # make shots: the README's pictures
@@ -1817,6 +1835,10 @@ def main():
         return 0 if quick() else 1
     if sys.argv[3:] == ["bubble"]:                  # the tips through BubbleGEM alone
         return 0 if bubble() else 1
+    if sys.argv[3:] == ["short"]:                   # the short set (14 Dec 2026) on MACHINE
+        print("      on %s" % machines.Machine(MACHINE, os.path.join(OUT, "short")).describe())
+        d = copy_dir("short", "PATHS=C:\\FIXT\nREF=C:\\FIXT\\ALL.REF\n", start=BASIC)
+        return 0 if run_scenario("short", d, SHORT_STEPS, auto=LAUNCH) else 1
     if sys.argv[3:] == ["mouse"]:                   # the mouse's scenario alone
         d = copy_dir("mouse", "PATHS=C:\\FIXT\nREF=C:\\FIXT\\ALL.REF\n", start=BASIC)
         xvfb = start_xvfb()
