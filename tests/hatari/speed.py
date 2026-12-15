@@ -132,6 +132,11 @@ ACCEPTED = {
     # to the next event call): EHypView 74.10 -> 74.09 ms, TOS 103.95 -> 103.78; a data
     # pad back to 2.15's places modulo 256 left the time as it was
     ("a front page (program): a page scrolled (Shift+Down)", "ST:mono"): 190,
+    # 2.18 (cleared by the hub, 15 Dec 2026: within a tick of 2.17, which was at or
+    # under these): one pair against 2.17 on ST:mono, a tick over their figures above
+    ("big page: a line scrolled (Down)", "ST:mono"): 75,
+    ("search: the rows found drawn", "ST:mono"): 255,
+    ("IMAGES.HYP (16-colour picture): a line scrolled (Down)", "ST:mono"): 90,
 }
 
 results = {}                    # (action, limit) -> {machine: ms}
