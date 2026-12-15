@@ -378,6 +378,18 @@ The gate: the checks, the full gate (all rows), the speed pairs against 2.15 wit
 tick; the front page's page scroll on ST:mono, 185 -> 190, cleared by the AERA Orchestrator as timing on
 gemprof (tests/hatari/speed.py's note). Back in maintenance mode.
 
+**2.18 (15 Dec 2026), the backlog cleared** (decided 15 Dec 2026: every application's planned work released;
+maintenance and the FMD hold lifted for this release only, the AERA Orchestrator's go):
+- a press's box drawn only in the window's rectangles read under the lock (the hub's audit, 13 Dec);
+  `make overlap-test` on common's WINBOX.PRG;
+- common to 50250d5d: form_dial's FMD_START paired with FMD_FINISH in the pop-ups, dialogs and About
+  box (a tester's MyAES; AERA-Atari 3736eb67).
+The gate: the short set (decided 14 Dec 2026): make and make test, the overlap rig once, run_gui.py's
+short boot (a pop-up, Settings, About) on Falcon-4:256 with NVDI and ST:mono, one speed pair against 2.17
+on each of the three machines (the front page's start on Falcon-4:256 with NVDI, 130 -> 135 over three
+pairs); three ST:mono rows a tick over their accepted times, cleared by the AERA Orchestrator and named in
+tests/hatari/speed.py's ACCEPTED. Back in maintenance mode.
+
 ### UI backlog (the owner's UI decisions, 9 Nov 2026; AERA-Atari a261597, standards/ui)
 
 All done (2.0, 2.1 and 2.11; checked against the code 26 Nov 2026): the list stays as the record of where
