@@ -1,15 +1,17 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * Copyright (C) 2026 AERA | Erez Yaary */
 /*
- * WINBOX.PRG - another program's window for overlap_test.py: a window of
- * one solid colour (pen 3) that lies over EHypView's under a multitasking
- * AES, as a desktop's folder window over a list (a tester's, 13 Dec 2026;
- * EUpdate's tests/hatari/winbox.c, 0f0dc955).
- * C:\WINBOX.TXT: "SECS X Y W H DX N S": it opens SECS seconds after it
- * starts at X Y, W x H, then moves DX pixels left N times, S seconds
- * apart, saying "WINBOX moved, N left" each time ("the last" for the
- * last). Every drawing is its own work area through its rectangle list,
- * so anything else seen inside it was drawn by another program.
+ * WINBOX.PRG - another program's window for an app's overlap_test.py: a
+ * window of one solid colour (pen 3) that lies over the app's under a
+ * multitasking AES, as a desktop's folder window over a list (EUpdate's
+ * and EMail's rigs, 13 Dec 2026).
+ * C:\WINBOX.TXT: "SECS X Y W H DX N S [TOP]": it opens SECS seconds after
+ * it starts at X Y, W x H, then moves DX pixels left N times, S seconds
+ * apart. TOP 1: S seconds after it opened, it tops itself again, once
+ * (over another program's window that has been topped meanwhile and is
+ * being pressed in). Every
+ * drawing is its own work area through its rectangle list, so anything
+ * else seen inside it was drawn by another program.
  */
 #include "tos.h"
 #include "gem.h"
@@ -54,7 +56,7 @@ static void redraw(short x, short y, short w, short h)
 int main(void)
 {
 	static char t[100];
-	short work_out[57], msg[8], d, v[8] = { 10, 300, 150, 300, 250, 0, 0, 3 }, k = 0;
+	short work_out[57], msg[8], d, v[9] = { 10, 300, 150, 300, 250, 0, 0, 3, 0 }, k = 0;
 	long h, n, i;
 	char *p;
 	AEVENT ev;
@@ -64,7 +66,7 @@ int main(void)
 	if (h >= 0)
 		Fclose((short)h);
 	t[n > 0 ? n : 0] = 0;
-	for (p = t; *p && k < 8;) {
+	for (p = t; *p && k < 9;) {
 		while (*p == ' ')
 			p++;
 		if (*p < '0' || *p > '9')
@@ -84,6 +86,12 @@ int main(void)
 	nf_debug("WINBOX opened\n");
 	for (;;) {
 		evnt_multi_(MU_MESAG | MU_TIMER, 0, 0, 0, (long)v[7] * 1000, msg, &ev);
+		if (!(ev.which & MU_MESAG) && v[8] == 1) {
+			wind_set(win, WF_TOP, 0, 0, 0, 0);
+			nf_debug("WINBOX topped\n");
+			v[8] = 2;
+			continue;
+		}
 		if (!(ev.which & MU_MESAG)) {
 			short x, y, w, wh;
 			if (v[6] <= 0)
@@ -91,12 +99,7 @@ int main(void)
 			v[6]--;
 			wind_get(win, WF_CURRXYWH, &x, &y, &w, &wh);
 			wind_set(win, WF_CURRXYWH, x - v[5], y, w, wh);
-			if (v[6]) {
-				static char m[] = "WINBOX moved, 0 left\n";
-				m[14] = (char)('0' + v[6] % 10);	/* the rig waits for each */
-				nf_debug(m);
-			} else
-				nf_debug("WINBOX moved, the last\n");
+			nf_debug(v[6] ? "WINBOX moved\n" : "WINBOX moved, the last\n");
 			continue;
 		}
 		if (msg[0] == AP_TERM)

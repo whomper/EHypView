@@ -6,17 +6,19 @@ FreeMiNT and XaAES through common's tests/xaaes/run.py (the hub's audit,
 13 Dec 2026, after a tester's EUpdate painted its list over a window lying
 on top of it; EUpdate's overlap_test.py, 0f0dc955).
 
-EHypView opens the basic test from its library (Return), a viewer
-window on the whole desk; WINBOX.PRG (winbox.c) then opens a window of
-one colour over the viewer's toolbar and page on the right, and moves
-itself 60 pixels left five times, 4 s apart: each move a redraw for
-EHypView of what it uncovers. Every screenshot with the window in it
-(each 2 s after a move, as WINBOX says it moved): the window's work area wholly its colour,
-nothing of EHypView's on it, and the page drawn again beside it. A press
-on EHypView's toolbar (app_press_box, its box drawn only in the window's
-rectangles, read under the lock, since 13 Dec 2026) can't be tried with
-the window over it: XaAES tops the window a press is in (EUpdate's
-finding too).
+EHypView opens the basic test from its library (a click), a viewer
+window on the whole desk; common's WINBOX.PRG (tests/xaaes/winbox.c)
+then opens a window of one colour over the viewer's toolbar and page on
+the right, and moves itself 60 pixels left five times, 6 s apart: each
+move a redraw for EHypView of what it uncovers. Every screenshot with the
+window in it (3 s after a move): its work area wholly its colour, nothing
+of EHypView's on it, and at the end the page drawn again beside it.
+
+A press on EHypView's toolbar (app_press_box, its box drawn only in the
+window's rectangles read under the lock since 13 Dec 2026) under WINBOX's
+TOP mode couldn't be driven here: XaAES gave EHypView neither the topping
+nor the press for a click on its title or page and a press held on
+Contents (15 Dec 2026, four tries), so the rig keeps to the redraws.
 
     overlap_test.py WORK [falcon|ct60] [--nvdi]
 
@@ -41,8 +43,8 @@ how = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else
 nvdi = "--nvdi" in sys.argv
 fails = 0
 # 60 s after it starts (EHypView's viewer is up), at 440,40, 160x260: over
-# the toolbar's right part and the page; then 60 left five times, 4 s apart
-WINBOX = "60 440 40 160 260 60 5 4\r\n"
+# the toolbar's right part and the page; then 60 left five times, 6 s apart
+WINBOX = "60 440 40 160 260 60 5 6\r\n"
 
 
 def check(cond, what):
@@ -58,27 +60,6 @@ def find(top, name):
             if f.lower() == name:
                 return os.path.join(d, f)
     return None
-
-
-def winbox_prg(out):
-    """WINBOX.PRG from winbox.c, on the objects of common's xaaes rig (make)"""
-    b = os.path.join(XA, "build")
-    subprocess.run(["make", "-s", "-C", XA], check=True)
-    cc = "m68k-linux-gnu-gcc"
-    inc = subprocess.run([cc, "-print-file-name=include"], capture_output=True, text=True).stdout.strip()
-    a = os.path.join(TOP, "common", "atari")
-    obj, elf = os.path.join(work, "winbox.o"), os.path.join(work, "winbox.elf")
-    subprocess.run([cc, "-m68000", "-Os", "-fomit-frame-pointer", "-ffreestanding", "-fno-builtin", "-fno-pic",
-                    "-fno-pie", "-fno-tree-loop-distribute-patterns", "-fno-asynchronous-unwind-tables", "-Wall",
-                    "-Werror", "-nostdinc", "-isystem", inc, "-I" + os.path.join(a, "include"), "-I" + a,
-                    "-c", "-o", obj, os.path.join(HERE, "winbox.c")], check=True)
-    subprocess.run([cc, "-m68000", "-nostdlib", "-static", "-no-pie", "-Wl,--emit-relocs",
-                    "-Wl,-T," + os.path.join(a, "link.ld"), "-Wl,--build-id=none", "-Wl,-z,noexecstack",
-                    "-Wl,--no-warn-rwx-segments", "-o", elf, os.path.join(b, "crt0.o"), obj,
-                    os.path.join(b, "gem.o"), os.path.join(b, "tos.o"), os.path.join(b, "libc.o"),
-                    os.path.join(b, "nf.o"), "-lgcc"], check=True)
-    subprocess.run([sys.executable, os.path.join(TOP, "common", "tools", "elf2tos.py"), elf, out],
-                   check=True, capture_output=True)
 
 
 def box_in(path):
@@ -111,7 +92,8 @@ def main():
         f.write("PATHS=C:\\FIXT\r\nREF=C:\\FIXT\\ALL.REF\r\n")
     with open(os.path.join(rel, "ehypview.inf"), "w", newline="") as f:
         f.write("; NatFeats for the test rigs (written by the rigs only)\r\nNATFEATS=1\r\n")
-    winbox_prg(os.path.join(rel, "WINBOX.PRG"))
+    subprocess.run(["make", "-s", "-C", XA], check=True)   # its build/WINBOX.PRG
+    shutil.copy(os.path.join(XA, "build", "WINBOX.PRG"), rel)
     with open(os.path.join(rel, "WINBOX.TXT"), "w", newline="") as f:
         f.write(WINBOX)
     args = [sys.executable, os.path.join(XA, "run.py"), os.path.join(work, "w"), machines.emutos(),
@@ -122,10 +104,11 @@ def main():
         args += ["--nvdi"]
     if how == "ct60":
         args += ["--machine", "ct60"]
-    moves = "; ".join("until WINBOX moved, %d left; wait 2; shot" % n for n in range(4, 0, -1))
+    moves = "; ".join(["wait 4.9; shot"] * 4)            # 6 s a move, a shot 1.1 s
     args += ["--steps",
-             "until EHV index saved; wait 2; click 120 145; until EHV page; move 5 470; until WINBOX opened; wait 2; shot; %s; "
-             "until WINBOX moved, the last; wait 2; shot; wait 4; shot" % moves]
+             "until EHV index saved; wait 2; click 120 145; until EHV page; move 5 470; until WINBOX opened; "
+             "wait 1; shot; until WINBOX moved; wait 3; shot; %s; until WINBOX moved, the last; wait 3; shot"
+             % moves]
     print("on", "FreeMiNT 1.17.0 + XaAES,", "the reference NVDI," if nvdi else "EmuTOS's own VDI,",
           "EmuTOS 1.4,", {"falcon": "a Falcon's 68030, VGA", "ct60": "a 68040, _CPU 60 (a CT60's stand-in)"}[how],
           "; WINBOX.PRG's window over EHypView's viewer", flush=True)

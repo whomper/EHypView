@@ -7,7 +7,7 @@
  * Claude ST's popup. Drawn with the app's own primitives (gemui.h).
  *
  * Labels starting with '-' are separators, with '~' disabled items, and
- * with '\x08' (the Atari check mark) checked ones.
+ * with '\x08' (the Atari check mark) checked ones; "~\x08" both.
  *
  * Two contracts for the labels (D15, 9 Nov 2026; popup.h):
  *   popup(), popup_alt()      the old one: the label carries its own padding,
@@ -100,16 +100,17 @@ static void item(const char *const *lab, short i, short on)
 		return;
 	}
 	fill(&r, on ? 1 : 0);
+	if (l[0] == '~')		/* greyed; "~\x08Text" greyed and ticked */
+		l++;
 	if (l[0] == '\x08') {
 		/* a check mark in the margin, where the first of the two
 		   spaces would be: the old contract's text stays where its
 		   padded unchecked text is, the new one's where all text is */
-		text_at(px + cw / 2, y + (ih - ch) / 2, "\x08", 1, 1, on ? TX_INVERSE : 0);
+		text_at(px + cw / 2, y + (ih - ch) / 2, "\x08", 1, 1,
+			(on ? TX_INVERSE : 0) | (lab[i][0] == '~' ? TX_DIM : 0));
 		l++;
 		if (!margin)
 			x0 = px + 3 * cw;
-	} else if (l[0] == '~') {
-		l++;
 	}
 	text_at(x0, y + (ih - ch) / 2, l, strlen(l), (pw - 2 * cw) / cw,
 		TX_LTR | (on ? TX_INVERSE : 0) | (lab[i][0] == '~' ? TX_DIM : 0));
@@ -140,7 +141,7 @@ static short mouse(short *mx, short *my)
 GRECT popup_area;
 short popup_put_back;
 
-static short run(short x, short y, short alt_y, const char *const *lab, short n);
+static short popup_run(short x, short y, short alt_y, const char *const *lab, short n);
 
 short popup(short x, short y, const char *const *lab, short n)
 {
@@ -150,10 +151,10 @@ short popup(short x, short y, const char *const *lab, short n)
 short popup_alt(short x, short y, short alt_y, const char *const *lab, short n)
 {
 	margin = 0;
-	return run(x, y, alt_y, lab, n);
+	return popup_run(x, y, alt_y, lab, n);
 }
 
-static short run(short x, short y, short alt_y, const char *const *lab, short n)
+static short popup_run(short x, short y, short alt_y, const char *const *lab, short n)
 {
 	short i, w = 0, sel = -1, res = -1, held, moved = 0, bh;
 	short mx, my, ox, oy, m[8], clipr[4];
@@ -165,7 +166,8 @@ static short run(short x, short y, short alt_y, const char *const *lab, short n)
 	if (n > MAXROWS)
 		n = MAXROWS;
 	for (i = 0; i < n; i++) {
-		short l = (short)strlen(lab[i]) - (lab[i][0] == '~') - (margin && lab[i][0] == '\x08');
+		short g = lab[i][0] == '~';
+		short l = (short)strlen(lab[i]) - g - (margin && lab[i][g] == '\x08');
 		if (l > w)
 			w = l;
 	}
@@ -194,7 +196,8 @@ static short run(short x, short y, short alt_y, const char *const *lab, short n)
 	wind_update(BEG_UPDATE);
 	wind_update(3);			/* BEG_MCTRL: we own the mouse */
 	under = dlg_under(x, y, pw + 3, bh + 3);	/* put back, not redrawn */
-	form_dial(FMD_START, x, y, pw + 3, bh + 3);
+	if (!under)		/* START only with its FINISH: MyAES keeps the area its caller's until then */
+		form_dial(FMD_START, x, y, pw + 3, bh + 3);
 	graf_mouse(M_OFF, 0);
 	clipr[0] = 0;
 	clipr[1] = 0;
@@ -298,7 +301,7 @@ short popup_m(short x, short y, const char *const *lab, short n)
 short popup_m_alt(short x, short y, short alt_y, const char *const *lab, short n)
 {
 	margin = 1;
-	return run(x, y, alt_y, lab, n);
+	return popup_run(x, y, alt_y, lab, n);
 }
 
 /* A choice pop-up over its button (D27, the AES's own pop-ups' way, 5.7): the ticked row `sel` is over the
@@ -322,5 +325,5 @@ short popup_over(short x, short y, const char *const *lab, short n, short sel)
 		top = desk_y;
 	font_sys_pop();
 	margin = 1;
-	return run(x, top, -1, lab, n);
+	return popup_run(x, top, -1, lab, n);
 }

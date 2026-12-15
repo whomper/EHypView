@@ -247,7 +247,8 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   under BEG_UPDATE, and the check that the window is in front is made inside the lock (the hub's audit,
   13 Dec 2026, after a tester's EUpdate painted over a window lying on it under XaAES): `app_press_box`
   draws only in the rectangles it read under the lock. `make overlap-test` (tests/hatari/overlap_test.py,
-  common's xaaes rig): another program's window over a viewer, moved five times, nothing of ours on it.
+  common's xaaes rig and its WINBOX.PRG): another program's window over a viewer, moved five times,
+  nothing of ours on it.
 - GUI events for the tests go out through NatFeats as "EHV ..." lines
   (log_event); tests/run_gui.py waits for them.
 - Only `atari/plat_tos.c` is EHypView's own runtime; the rest (start-up, C library, TOS, AES/VDI,
