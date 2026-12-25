@@ -90,7 +90,7 @@ NUL bytes appear: `value = (b1 − 1) × 255 + b0 − 1`.
 | `33` | x, y(enc), w, h, attr | `@line` |
 | `34` / `35` | x, y(enc), w, h, pattern | `@box` / `@rbox` |
 | `64`–`A3` | — | text attributes = value − 0x64: 1 bold, 2 ghosted, 4 italic, 8 underlined, 16 outlined, 32 shadowed |
-| `A5` / `A6` | colour | foreground / background colour (HypView) |
+| `A5` / `A6` | color | foreground / background color (HypView) |
 
 Link text: `len` ≤ 32 means "show the target's name"; otherwise `len − 32` bytes of text follow.
 
@@ -103,7 +103,7 @@ Link text: `len` ≤ 32 means "show the target's name"; otherwise `len − 32` b
   - `attr` is stored +1. Bits 0–1 are the arrows (1 start, 2 end); `(attr >> 3) + 1` is the VDI line style 1–7.
 - `@box`/`@rbox`: the pattern is stored +1.
 - `@limage` stores `w == 1`.
-- Graphics x/y are character cells. y is the text line where the command appeared; x = 0 centres an image.
+- Graphics x/y are character cells. y is the text line where the command appeared; x = 0 centers an image.
 - Dither mask bits are indexed by **hardware pixel value**. The compiler remaps the `%` bits written in source order to these values.
 
 ## Images

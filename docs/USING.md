@@ -64,7 +64,7 @@ when one leads nowhere, the window's info line says so and suggests the closest 
 menus are **EHypView** (where other programs have Desk), **File**, **Edit**, **View**, **Navigate**,
 **Bookmarks**, **Window** (New window, Close window, Next window and the windows open), **Options**
 and **Help**; most items have a key, shown beside them, and items you
-can't use right now are greyed out. The right mouse button, or Insert, opens a
+can't use right now are grayed out. The right mouse button, or Insert, opens a
 menu with **Back** and **Forward** first (and, on a link, **Link in new window** and **Link in new
 tab**), then the pages,
 **New window**, **Add bookmark**, **Copy page**, **Library and search**, **Font...**, and
@@ -85,7 +85,7 @@ tab**), then the pages,
 | Bookmarks | add or remove this page, or go to a bookmark |
 | ≡ | a menu: **About EHypView...**, new window, open, library, copy, bookmark, fonts, settings, the guide, close, quit; the accessory, which has no menu bar, finds them here |
 
-A button that can't be used on the page shown is greyed out, and each one says what it does when the
+A button that can't be used on the page shown is grayed out, and each one says what it does when the
 mouse rests on it for a second, in BubbleGEM's bubble when BubbleGEM runs. In a narrow window the
 least needed buttons (See also, Index, ...) make room first; the ≡ menu and the keys still reach
 everything.
@@ -147,8 +147,8 @@ Tabs are still to come: [docs/DESIGN.md](DESIGN.md) has the goals and the
 ### The library
 
 **File > Library and search** (^L, or the toolbar's **Library**) lists every hypertext found, grouped
-by subject, with one search field at the top. Each subject has its colour; each row has a small
-picture of what it is (a book for a hypertext, its spine in the subject's colour, a ribbon for a
+by subject, with one search field at the top. Each subject has its color; each row has a small
+picture of what it is (a book for a hypertext, its spine in the subject's color, a ribbon for a
 bookmark, a page for a page, a magnifier for the full-text search). It is also what you see when no
 page was asked for, and it opens with what was found before (`EHYPVIEW.IDX`) while EHypView looks
 for new hypertexts. A subject with a part (`Personal/Calendar`) comes under its subject: Calendar,
@@ -158,7 +158,7 @@ what a hypertext is about: `Documentation/Editors` is Editors. Settings chooses 
 
 - **Outline**, the first one. Under the search field, **Continue**: a button for each page you read
   last (one for each hypertext, the newest first). Then Bookmarks and one group for each subject,
-  each heading with the subject's colour, the number of hypertexts in it and a triangle: a click on
+  each heading with the subject's color, the number of hypertexts in it and a triangle: a click on
   it, or Return, folds the group; Left and Right fold and open it from the keyboard. A hypertext takes
   two lines, its title over its author and version, with the file on the right.
 - **Two panes.** The subjects on the left (Bookmarks, Recently read, All hypertexts, each subject),
@@ -223,7 +223,7 @@ on two pages, as EMail's and ECal's Settings do. OK keeps the changes; Cancel, U
 
 - **General:** when the accessory looks through the library (`START=`): Opened, At start, 1 minute
   or 5 minutes, as radios. Dialogs and alerts are in 3D wherever the AES draws it (TOS 4, MagiC,
-  N.AES, XaAES, EmuTOS in colour), with no setting for it (guidelines 5.6, `common/ui/dialog.c`); a
+  N.AES, XaAES, EmuTOS in color), with no setting for it (guidelines 5.6, `common/ui/dialog.c`); a
   `DIALOGS3D=` line left from 1.25 to 1.28 is ignored and left out when the file is next written.
 - **Library:** its layout, Outline or Two panes (`LIBRARY=`); up to three more folders to look for
   hypertexts in, with their subfolders (`PATHS=`). Each field holds a path of up to 128 characters,
@@ -316,16 +316,16 @@ The font is in **Options > Font...**, as in the other AERA programs, and the boo
 ### The desktop icon
 
 The icon is a lifebuoy, for help, drawn like the other AERA programs' icons (the AERA guidelines,
-5.5). `EHYPVIEW.RSC` is a resource with it in monochrome (G_ICON, for TOS 1 and 2) and as a colour
-icon (G_CICON) in black and white, 16 and 256 colours, each with its mask and its selected image:
+5.5). `EHYPVIEW.RSC` is a resource with it in monochrome (G_ICON, for TOS 1 and 2) and as a color
+icon (G_CICON) in black and white, 16 and 256 colors, each with its mask and its selected image:
 copy them into `DESKICON.RSC` / `DESKCICN.RSC` with a resource editor (Interface, ORCS, RSM...), or
 use it as it is in Thing or Teradesk. `EHYPVIEW.ICN` and `EHYPVWMK.ICN` are the image and its mask in
 ICN text format.
 
-Which RSC to take: the desktop draws an icon's pixels straight as colour registers, and NVDI's own
-256 colours are not TOS's.
+Which RSC to take: the desktop draws an icon's pixels straight as color registers, and NVDI's own
+256 colors are not TOS's.
 
 - `EHYPVIEW.RSC` under TOS, EmuTOS, or NVDI with TOS's palette loaded (COLORVDI.CPX);
-- `EHYPVNV.RSC` under NVDI with its own palette: the same icon, its 256-colour image on NVDI's
-  colours.
+- `EHYPVNV.RSC` under NVDI with its own palette: the same icon, its 256-color image on NVDI's
+  colors.
 

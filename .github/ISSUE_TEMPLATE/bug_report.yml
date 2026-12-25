@@ -22,7 +22,7 @@ body:
     attributes:
       label: Atari and setup
       description: Machine, RAM, TOS or MagiC/MiNT version, AES (N.AES, XaAES...), screen mode, GDOS fonts
-      placeholder: "Falcon 030, 14 MB, TOS 4.04, NVDI 5, 640×480 256 colours"
+      placeholder: "Falcon 030, 14 MB, TOS 4.04, NVDI 5, 640×480 256 colors"
     validations:
       required: true
   - type: textarea

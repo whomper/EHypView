@@ -59,12 +59,12 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
      Row 5 (decided 8 Dec 2026; AERA-Atari 5ee1613b, common 0ab8f97a; in place of XaAES on Hatari's TT, the
      TT staying row 4's under TOS 3.06) is common's `tests/aranym/run.py`: ARAnyM's 68040, EmuTOS 1.4 (the
      real-TOS rule's one exception), FreeMiNT 1.17.0 + XaAES, fVDI at 800x600, a graphics card's screen (a
-     CT60's Radeon, the FireBee, a Vampire); EHypView draws in true colour, so 32, 24 and 16 bits, the
+     CT60's Radeon, the FireBee, a Vampire); EHypView draws in true color, so 32, 24 and 16 bits, the
      library shown, a bold subject heading and the About box's name drawn (their pixels in the shots), quit, no CRASH.LOG, no bus or address error (`apt install aranym`);
      `common/tests/xaaes` stays for the `mint` and `files` rows. The other rows
      run when the change touches what they test, the report naming the trigger (`make gate-test
      ROWS="core st ..."`): `st` (ST:med, ST-1, STE, small_acc.py) when drawing on a 68000, memory or the
-     start changes; `colour` (Falcon:65536, TT:mono; colour-test's TT low) when drawing, colours or the
+     start changes; `colour` (Falcon:65536, TT:mono; colour-test's TT low) when drawing, colors or the
      palette change; `fb` (the FireBee stand-in) when the ColdFire build changes; `files` (the 68060, ext2)
      when 68030-only code, the overlays, file names or file access change; `mint` (XaAES on its Falcon);
      `all` for every row. Where in doubt, the row runs. Row 11, network, isn't EHypView's;
@@ -117,7 +117,7 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
     same thing. Existing quotes are put in plain words when their file is next touched; history stays
     (decided 24 Nov 2026: current files only)
 - **README:** keep the section order from the template (Highlights, Getting started, How it reaches the
-  servers, Building, Source, Tests, Licence, family footer). Use British English.
+  servers, Building, Source, Tests, License, family footer). Use US English (guidelines 1.8, decided 25 Dec 2026).
 
 ## Talking with the owner
 
@@ -180,11 +180,11 @@ These come from AERA-Atari's repo template and are the same in every app's CLAUD
   scan.c with it), and run `make hatari-test`, which runs the self-test
   on an ST too. Code an ST runs per pixel or per byte avoids 32-bit multiplies
   and long shifts (tos.c does those in software).
-- Pictures and text colours go through src/gem/colour.c (no VDI; tested on
+- Pictures and text colors go through src/gem/colour.c (no VDI; tested on
   the host). `make colour-test` checks them pixel by pixel in eleven screen
   modes, the ST's too, and the family's help front page (a test guide,
   tests/fixtures/front, made by tests/regen.sh) on 1 MB machines; in TT low and the Falcon's 320-wide true
-  colour only the accessory runs (guideline 5.2), asked by tests/askhelp.c.
+  color only the accessory runs (guideline 5.2), asked by tests/askhelp.c.
 - No accessory on a machine with under 2 MB of ST RAM (decided 26 Nov 2026; guidelines 2.1): right
   after its Desk entry, common's `acc_small_machine()`; there it takes no heap, opens no workstation,
   loads no fonts and builds no index, and AC_OPEN shows `acc_small_alert` only (EHYPVIEW.PRG is the
@@ -305,7 +305,7 @@ mode.
 released; maintenance then comes back. Done in 2.11 (23 Nov 2026):
 - the rules: the full-text search's `45%` and Undo to stop it (D35, 3.2); the library's selection from
   common's theme.c (D42: `theme_keep`, `theme_palette` = pagedraw's `screen_palette()`, read once a start,
-  `theme_roles` P_SEL only, 16 colours and up); ⇧^S hides or shows the Subjects pane (D45);
+  `theme_roles` P_SEL only, 16 colors and up); ⇧^S hides or shows the Subjects pane (D45);
 - D39: further viewers cascaded, a title bar down and right of the last, room for four steps; W18: `WINDOW=`
   and `PANES=` written only when changed (gui-test's cascaded and INF-untouched cases);
 - speed: a picture copied only for its rows in the band, text transparent only over a picture or drawing
@@ -316,7 +316,7 @@ released; maintenance then comes back. Done in 2.11 (23 Nov 2026):
   the published notes (the Notes workflow, `.github/workflows/notes.yml`, cleaned 12 of 51).
 Back in maintenance mode.
 
-**2.12 (28 Nov 2026), a fault release** (the AERA Orchestrator's go): the help front page on a 256-colour screen in the
+**2.12 (28 Nov 2026), a fault release** (the AERA Orchestrator's go): the help front page on a 256-color screen in the
 accessory, reported on the reference configuration.
 - The pictures in the screen's pens of now: 2.11's one palette read at the start (`screen_palette`) counted
   for the first page laid out, the accessory's long after its boot, when the program in front may have set
@@ -366,7 +366,7 @@ beyond a tick; the IMAGES start on Falcon-4:256 with NVDI, 230 -> 240, cleared b
 data placement with the same instructions (gemprof; tests/hatari/speed.py's note). The speed rig has no
 held-arrow row: the arrowed case holds them. Back in maintenance mode.
 
-**2.16 (10 Dec 2026), bold text on true-colour screens** (decided 10 Dec 2026: release all four, the
+**2.16 (10 Dec 2026), bold text on true-color screens** (decided 10 Dec 2026: release all four, the
 backlog emptied; maintenance lifted for this release only, the AERA Orchestrator's go):
 - a subject's bold heading and the About box's name drawn on a graphics card's 16, 24 and 32-bit screen
   (common to 9b0765b45); gate row 5 on ARAnyM checks their pixels; EHypView's own libwin.c built by its
@@ -413,7 +413,7 @@ anyway, H only if that release is otherwise untouched; every GEM release still p
 13. Tooltips from the shared tooltip.c, 0.7 s for 1 s (D18, MD21, W19). S; waits for the AERA Orchestrator. Window
     arrows to the pane under the pointer (D37); waits for the AERA Orchestrator.
 
-Nothing to do: the toolbar's look and behaviour (D33), About first in the ≡ menu, Insert opens the menu.
+Nothing to do: the toolbar's look and behavior (D33), About first in the ≡ menu, Insert opens the menu.
 
 **Alignment (decided 10 Nov 2026): maintenance mode lifted for it** until the AERA Orchestrator says it is done.
 2.0 (11 Nov) carried items 1, 2 (Index on ⇧^T), 3, 4 and 8, with the crash catcher's XBRA fix and
@@ -425,11 +425,11 @@ alone (`dlg_draw_range`); gui-test's quick scenario double-clicks the pages at 7
 Falcon-4:256 with NVDI. Step 5: the first viewer window on the whole desk (D39); paging rows - 1
 (`page_lines`, `page_rows`; W5) with Shift read by `key_shift`; the window's arrows over the Subjects pane
 scroll it (common's `arrow_target`, D37); the library handles `WM_BOTTOMED` (W13); a disabled toolbar
-button greyed by the AES (`objc_draw` of a DISABLED box over it, W2).
+button grayed by the AES (`objc_draw` of a DISABLED box over it, W2).
 
 **At that release, the reference configuration in the rigs** (decided 10 Nov 2026; AERA-Atari 148df17,
 `machines.ERZ_MACHINE`, `machines.erz_env()`): one of the Falcon function runs (hatari-test, gui-test,
-colour-test's Falcon run besides the 16-colour and true-colour cases) becomes `Falcon-4:256` with
+colour-test's Falcon run besides the 16-color and true-color cases) becomes `Falcon-4:256` with
 `AERA_WITH_NVDI=1`, in place of a second Falcon run, not added to it. Without TOS images or NVDI the
 same machine runs on EmuTOS and the report says "stand-in". At least 60% of a candidate's boots under
 NVDI, ST boots counted (decided 7 Nov).

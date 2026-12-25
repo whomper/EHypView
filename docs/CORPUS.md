@@ -10,7 +10,7 @@ EHypView's own, built from a freely redistributable source, or made to match a r
 | `ECAL.HYP`, `ECONTACT.HYP`, `EMAIL.HYP`, `EFTP.HYP`, `CLAUDEST.HYP`, `EUPDATE.HYP` | a library of real guides: each with its front page and pictures, under the subjects users see (Personal, Communication, Internet) | the family's public repositories (GPL): each `docs/GUIDE.md` and `docs/front.json`, fetched and built into `build/family` by `tests/tools/familyguides.sh` with EHypView's own `tools/mkhelp.py` and hcp; never committed |
 | `tests/fixtures/front` | the family's front page as a test guide (both pictures) | made here, `tests/regen.sh` |
 | `big.hyp` | heavy: a page of 900 lines, the line and page scroll, the full-text search | made here, `tests/tools/mkfixtures.py` |
-| `images.hyp`, `colour.hyp` | heavy: a 640 x 400 16-colour picture; coloured text and pictures in every mode | made here |
+| `images.hyp`, `colour.hyp` | heavy: a 640 x 400 16-color picture; colored text and pictures in every mode | made here |
 | `many/many.hyp` | a library of 60 hypertexts (the speed rig copies it 60 times): the index, the scan, the search over many files | made here |
 | `basic.hyp`, `other.hyp`, the `_raw` and `_enc` ones | the format's corners, for the unit and golden tests | made here |
 
