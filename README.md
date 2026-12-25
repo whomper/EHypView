@@ -12,7 +12,7 @@ pressed: a drop-in for ST-Guide, on every ST, STE, TT and Falcon, a CT60, a Vamp
 - **Search them all at once.** Type "printer" and matching pages from every hypertext show as you type; Return searches the full text of every page while you go on reading.
 - **Help for all your programs.** Copy it to the boot drive as `ST-GUIDE.ACC` and every program's Help key opens it, on the page asked for.
 - **Tabs, as in a web browser.** ^-click a link to open it in a new tab: up to eight in a window and six windows, each with its own Back and Forward.
-- **Pictures in colour, in every mode.** From a mono ST to Falcon true colour, dithered where colours are few, with links in colour and styled text as their authors wrote them.
+- **Pictures in color, in every mode.** From a mono ST to Falcon true color, dithered where colors are few, with links in color and styled text as their authors wrote them.
 - **Your library, your way.** Drag a hypertext onto a subject to file it there; Continue opens the pages you read last.
 - **Quick on a plain 8 MHz ST.** A line scrolls in about 70 ms, and every release is timed against the last on an ST and a Falcon.
 - **At home on your machine.** A 1 MB ST, a CT60 Falcon, a Vampire V4SA or a FireBee; TOS, EmuTOS, MagiC or MiNT; as a program, or as an accessory that waits quietly until you need it.
@@ -39,7 +39,7 @@ On the FireBee, take `ehypview-x.y-firebee.zip`: the same files, built for its C
 3. Press ^L for the library and Help for the page's help; **Help > EHypView help** opens the guide.
 
 **Needs:** any ST, STE, TT or Falcon, a CT60, a Vampire V4SA or a FireBee, with 1 MB or more (the accessory 2 MB); TOS, EmuTOS, MagiC or MiNT; a screen 640 pixels wide, in
-any mode from mono to true colour. NVDI or another GDOS is optional, for more fonts.
+any mode from mono to true color. NVDI or another GDOS is optional, for more fonts.
 **Under TOS, put Atari's `FOLDR100.PRG` first in `AUTO`**: the library looks into many folders.
 
 More (updating, the library, fonts, Settings, the accessory): [docs/USING.md](docs/USING.md).
@@ -72,7 +72,7 @@ every release passes the family's gate (the ST, TT, Falcon, MiNT, a CT60 and the
 run against the last release. `make test` runs the unit and golden tests on this computer; the rest is in
 [docs/DEVELOPING.md](docs/DEVELOPING.md#tests).
 
-## Licence
+## License
 
 GNU General Public License, version 2 or later ([COPYING](COPYING)). Copyright (C) 2026 AERA | Erez Yaary.
 The test fixtures are compiled with [HypView](https://github.com/th-otto/hypview)'s `hcp`; none of its code is in EHypView.

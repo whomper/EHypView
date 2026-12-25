@@ -60,17 +60,17 @@ interface**.
 5. **Faithful display.**
    - Graphics are placed on the character grid, so pages with graphics use a
      fixed-width layout.
-   - Pictures show in colour on any screen (src/gem/colour.c, pagedraw.c).
+   - Pictures show in color on any screen (src/gem/colour.c, pagedraw.c).
      A HYP image has no palette: its pixel values are the standard TOS
-     colours in pen order. Each is drawn with the screen's nearest pen
+     colors in pen order. Each is drawn with the screen's nearest pen
      (its palette read with vq_color), dithered between two pens (4 x 4
-     Bayer) where the screen has fewer than 16. In high and true colour the
+     Bayer) where the screen has fewer than 16. In high and true color the
      pixels are written as the screen keeps them: the layout comes from
      vq_scrninfo where the VDI has it (NVDI), else from VDI red, green and
      blue drawn on one pixel and read back (TOS 4, EmuTOS). On mono
      screens the hcp source's dither mask decides, or else brightness.
      Where pixels are twice as tall as wide (ST medium), two rows make
-     one. Text colours (@{fg n}, @{bg n}) map the same way; text is never
+     one. Text colors (@{fg n}, @{bg n}) map the same way; text is never
      drawn white unless it is white.
 
 ## Targets
@@ -129,7 +129,7 @@ src/gem/       the GEM program
                the host)
   pagedraw.c   a page laid out and drawn (the viewer's and a pop-up's),
                its pictures converted for the screen
-  colour.c     standard colours, nearest pen, dither, true-colour pixels
+  colour.c     standard colors, nearest pen, dither, true-color pixels
                (no AES calls; tested on the host)
   stmem.c      ST RAM for the pictures copied to the screen: a blitter
                can't read TT/Fast RAM (no AES calls; tested on the host)
@@ -290,7 +290,7 @@ Rules for `src/core`:
   selector, which must end up in `EHYPVIEW.INF` (and a run started with
   that file must come up in that font). The first run starts the program
   on a hypertext through `LAUNCH.PRG` (tests/launch.c; Hatari's `--auto`
-  gives no command line), as the colour test does; another run starts it
+  gives no command line), as the color test does; another run starts it
   with nothing, `DEFHYP` in `ST-GUIDE.INF`, and must open the library. The viewer reports
   its page changes, searches and selections through NatFeats, and each
   step waits for the expected event. A second run boots with
@@ -315,20 +315,20 @@ Rules for `src/core`:
   `tests/test_stmem.c` and `test_stmem_acc.c` the pictures' ST RAM (blocks
   apart and intact, joined when freed, the accessory's one block).
 - `make colour-test` opens `tests/fixtures/colour.hyp` (the 16 pens in
-  stripes, a picture with a dither mask, text in colours) in eleven modes:
-  the Falcon in 4, 16 and 256 colours, ST medium (set in Hatari's NVRAM)
-  and true colour (640 x 200 on RGB, and 320 x 480 on VGA), the TT in
-  medium, low and high, an ST of 1 MB in high and medium (the ST shows full colour as 0xEE). The viewer says where it drew each picture; every
+  stripes, a picture with a dither mask, text in colors) in eleven modes:
+  the Falcon in 4, 16 and 256 colors, ST medium (set in Hatari's NVRAM)
+  and true color (640 x 200 on RGB, and 320 x 480 on VGA), the TT in
+  medium, low and high, an ST of 1 MB in high and medium (the ST shows full color as 0xEE). The viewer says where it drew each picture; every
   pixel of them in the screenshot must be what the mode's palette shows:
-  the colour, the nearest the palette has, the Bayer dither with 4
-  colours, black or white by brightness or the mask on mono, two rows
-  made one in ST medium; and the text below must have its colours. In
+  the color, the nearest the palette has, the Bayer dither with 4
+  colors, black or white by brightness or the mask on mono, two rows
+  made one in ST medium; and the text below must have its colors. In
   320-wide modes the program won't run (guideline 5.2), so the accessory
   is asked for the page by `ASKHELP.PRG`. Last, the front page of each
   AERA program's help, from its latest release (guidelines 1.2, 4.3), on a
   1 MB ST and a 1 MB Falcon (the program, and the accessory): both
   pictures must load, and neither be blank. `tests/test_colour.c` checks
-  the colour rules on the host, also the vq_scrninfo layouts no emulator
+  the color rules on the host, also the vq_scrninfo layouts no emulator
   offers (NVDI on a graphics card).
 - `tests/test_index.c` builds a real folder tree for the scanner and
   resolver tests: mixed-case names, a folder with spaces, a duplicate, a
@@ -355,6 +355,6 @@ Rules for `src/core`:
    click or key closes them) ~~Several windows.~~ ✔ ~~Bookmarks.~~ ✔
    ~~A toolbar (ST-Guide's buttons, back and forward, See also,
    tooltips).~~ ✔ ~~Settings dialog (`START=`, its own `PATHS=`).~~ ✔
-   ~~Colour images.~~ ✔ ~~Its own guide, `EHYPVIEW.HYP`.~~ ✔ Tabs, tooltips
+   ~~Color images.~~ ✔ ~~Its own guide, `EHYPVIEW.HYP`.~~ ✔ Tabs, tooltips
    through BubbleGEM when it runs.
 6. Accessory build, FireBee build, release packaging.

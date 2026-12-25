@@ -53,7 +53,7 @@ The viewer window shows one page of a hypertext. Its title is the hypertext's an
 the line under it the file it is in, or what EHypView has to say: a link that leads nowhere, and
 the names closest to it ("did you mean").
 
-- **Links** are underlined, and in colour on a screen with 16 colours or more (bold with fewer).
+- **Links** are underlined, and in color on a screen with 16 colors or more (bold with fewer).
   Click one, or move to it with Tab and
   ⇧Tab and press Return. Links lead into any hypertext in the library, wherever it is.
 - **⇧-click a link**, or ⇧Return, to follow it in a new window; **^-click** it, or ^Return, to
@@ -62,8 +62,8 @@ the names closest to it ("did you mean").
   forward again. The history has no limit.
 - **Pop-ups** (links to a `@pnode`) open as a small framed box below the link. A link in it can be
   followed; any other click, or any key, closes it.
-- **Pictures** and coloured text show in colour in every screen mode: 4, 16 and 256 colours, high
-  and true colour, and black and white on a mono screen. With too few colours they are dithered,
+- **Pictures** and colored text show in color in every screen mode: 4, 16 and 256 colors, high
+  and true color, and black and white on a mono screen. With too few colors they are dithered,
   and in ST medium they keep their shape.
 
 The right mouse button, or Insert, opens a menu: Back and Forward first (and **Link in new window**
@@ -85,7 +85,7 @@ At the top of each viewer window, drawn like the other AERA programs' toolbars:
 | Bookmarks | add or remove this page, or go to a [bookmark](#bookmarks) |
 | ≡ | a menu of the menu bar's commands, About first: the accessory, which has no menu bar, finds them here |
 
-A button that can't be used on the page shown is greyed out, and each one says what it does when the
+A button that can't be used on the page shown is grayed out, and each one says what it does when the
 mouse rests on it for a second. When BubbleGEM runs, it shows that in its bubble. In a narrow window
 the least needed buttons make room first; the ≡ menu and the keys still reach everything.
 
@@ -104,7 +104,7 @@ nothing of what a hypertext is about: `Documentation/Editors` is Editors. It has
 
 - **Continue**, under the search field, has a button for each page you read last, the last page of
   each hypertext, the newest first. A click opens it.
-- **Groups.** Bookmarks, then one group for each subject. Each heading has the subject's colour and
+- **Groups.** Bookmarks, then one group for each subject. Each heading has the subject's color and
   the number of hypertexts in it. A click on the heading, or Return, folds the group and opens it
   again; Left folds the group of the row chosen, Right opens it. The parts of a subject have
   headings of their own in its group.
@@ -114,7 +114,7 @@ nothing of what a hypertext is about: `Documentation/Editors` is Editors. It has
 **Two panes**:
 
 - **Subjects** on the left: Bookmarks, Recently read, All hypertexts, then each subject with its
-  colour and the number of hypertexts in it, its parts under it. When there are more than fit, they
+  color and the number of hypertexts in it, its parts under it. When there are more than fit, they
   scroll with a bar of their own at their right, drawn by the system as the window's are. The rows
   of the one chosen are on the right: a subject's own, then each part's.
 - **What you chose** is shown under the rows: the title, the author and version, the file and its
@@ -205,7 +205,7 @@ The **Window** menu holds **New window** (^N), **Close window** (^U) and **Next 
 under them EHypView's windows, the oldest first: each viewer by the title of its page, and the library
 as Hypertexts. The one in front is ticked; choosing another brings it to the front, as **Next window**
 does, bringing the one longest behind the others. A title longer than 30 characters is cut; with no
-window open the menu shows **No window**, greyed. The accessory has no menu bar: there ^W goes round
+window open the menu shows **No window**, grayed. The accessory has no menu bar: there ^W goes round
 them.
 
 ## Fonts
@@ -247,7 +247,7 @@ field Esc empties the field instead, as in every GEM dialog.
 
 EHypView keeps the library's index (`EHYPVIEW.IDX`) and the fonts it measured (`EHYPVIEW.FNT`) in
 its own folder, the one `EHYPVIEW.PRG` is in (`FOLDER=` in `EHYPVIEW.INF` names another). Where the
-system draws dialogs in 3D (TOS 4, MagiC, N.AES, XaAES, EmuTOS in colour), EHypView's dialogs and
+system draws dialogs in 3D (TOS 4, MagiC, N.AES, XaAES, EmuTOS in color), EHypView's dialogs and
 alerts are in 3D too.
 
 **Options > Write a log** (not in Settings): ticked, the program writes the steps of quitting to

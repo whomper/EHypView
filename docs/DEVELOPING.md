@@ -28,7 +28,7 @@ the AERA programs' shared code, a copy of [AERA-Atari](https://github.com/whompe
 EMail's) makes ST-Guide's source from it, `common/tools/helpfront.py` gives it the AERA programs' front
 page from `docs/front.json`, and `hcp` compiles it; `common/tools/build-hcp.sh DIR` builds `hcp`. The
 front page's window picture, `docs/help/WINDOW.IMG`, is committed: when the viewer changes, `make shots`
-takes it again in Hatari (`common/tools/helpfront.py thumb`), with the README's pictures: the Falcon in 256 colours (`Falcon:256`)
+takes it again in Hatari (`common/tools/helpfront.py thumb`), with the README's pictures: the Falcon in 256 colors (`Falcon:256`)
 with the hypertexts in the folder `SHOT_GUIDES=` names (`tests/run_gui.py`, `SHOT_STEPS`). EHypView's own reader checks every page of the result (`hypdump check`).
 
 `build/host/hypdump` inspects any hypertext:
@@ -101,7 +101,7 @@ make hatari-test  # EHVCHECK.PRG in Hatari, on the family's Falcon and ST (apt i
 make gui-test     # drive EHYPVIEW.PRG in Hatari with the keyboard and mouse
                   # (apt install hatari xvfb xdotool; screenshots in build/gui)
 make quiet-test   # the accessory's start and indexing measured in Hatari
-make colour-test  # pictures and coloured text in every screen mode, pixel by pixel
+make colour-test  # pictures and colored text in every screen mode, pixel by pixel
 ```
 
 - **`make test`** runs the unit tests (`tests/test_*.c`: the core, the scanner and index on a real
@@ -139,10 +139,10 @@ make colour-test  # pictures and coloured text in every screen mode, pixel by pi
   more than 50 ms, and the second boot must find nothing changed and write nothing
   (`tests/run_quiet.py`; the guidelines' 2.2, "A quiet start").
 
-- **`make colour-test`** opens a page of pictures and coloured text in eleven screen modes: the Falcon
-  in 4, 16 and 256 colours, ST medium and true colour, the TT in medium, low and high, and an ST of 1
+- **`make colour-test`** opens a page of pictures and colored text in eleven screen modes: the Falcon
+  in 4, 16 and 256 colors, ST medium and true color, the TT in medium, low and high, and an ST of 1
   MB in high and medium, each in Hatari. It checks every pixel of the pictures, and the text's
-  colours, against what the mode's palette should show. Then it opens the family's help front page,
+  colors, against what the mode's palette should show. Then it opens the family's help front page,
   from a test guide kept here (`tests/fixtures/front`), on a 1 MB ST and a 1 MB Falcon: both pictures
   must show (`tests/run_colour.py`; screenshots in `build/colour`).
 
@@ -150,7 +150,7 @@ The Hatari rigs run on the family's test machines (`ST`, `ST-1`, `TT`, `Falcon` 
 from `common/tools/machines.py`; the guidelines, The machines). Each run names its machine and TOS.
 That is EmuTOS 1.4, fetched once into `~/.cache/aera`, unless `~/.aera/tos` holds Erez's own TOS
 images (never in git). `colour-test` adds the screens the machines don't have, starting from the
-machines' own arguments: the Falcon in 4 colours, ST medium and true colour, TT low, and a Falcon cut
+machines' own arguments: the Falcon in 4 colors, ST medium and true color, TT low, and a Falcon cut
 down to 1 MB.
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs all of the above on every push, and checks
 that the build changed no tracked file.
