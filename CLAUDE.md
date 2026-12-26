@@ -272,7 +272,7 @@ issue a release. Applications on maintenance does not mean they contain faults")
 maintenance then comes back:
 1. The speed rig's open row, the line scroll within the guidelines' time on ST and Falcon-4, "and every
    other row too".
-2. EHypView's own small dialogs in the family's look: the black title band (D22), bitmap ticks and radio
+2. EHypView's own small dialogs in the family's look: the black title band (D22), bitmap check boxes and radio
    buttons up to four choices (D23, D24), buttons 10 wide (D26), an out-of-range number refused with an
    alert that says what to type (D30); common's dlgbuild and engine wherever they fit. "Look there
    anyway?" stays as it is (decided 19 Nov 2026: unchanged): `[2][C:\NOWHERE isn't a folder on this

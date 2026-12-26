@@ -203,7 +203,7 @@ hypertext's "quit" link closes its own window.
 
 The **Window** menu holds **New window** (^N), **Close window** (^U) and **Next window** (^W), and
 under them EHypView's windows, the oldest first: each viewer by the title of its page, and the library
-as Hypertexts. The one in front is ticked; choosing another brings it to the front, as **Next window**
+as Hypertexts. The one in front is checked; choosing another brings it to the front, as **Next window**
 does, bringing the one longest behind the others. A title longer than 30 characters is cut; with no
 window open the menu shows **No window**, grayed. The accessory has no menu bar: there ^W goes round
 them.
@@ -251,7 +251,7 @@ system draws dialogs in 3D (TOS 4, MagiC, N.AES, XaAES, EmuTOS in color), EHypVi
 alerts are in 3D too.
 
 **Options > Write a log** (not in Settings): ticked, the program writes the steps of quitting to
-`EHYPVIEW.LOG` next to it, for when the machine stops on the way out. It is off until you tick it.
+`EHYPVIEW.LOG` next to it, for when the machine stops on the way out. It is off until you check it.
 `CRASH.LOG` is written only after a crash, whatever this says.
 
 The font is chosen with **Options > Font...**, and bookmarks from the Bookmarks menu.
